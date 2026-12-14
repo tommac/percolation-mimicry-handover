@@ -1,13 +1,13 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,margin=0.88in,top=0.78in,bottom=0.80in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[letterpaper,margin=0.82in,top=0.76in,bottom=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,array}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\hypersetup{pdftitle={The Percolation-to-Mimicry Handover Law: Temporal PKR-ZBP1 Gating and Z-alpha Decoupling in Oncolytic-Epigenetic Cancer Therapy},pdfauthor={Tom Maciejewski}}
+\hypersetup{pdftitle={Conditional Amplification Thresholds, Subthreshold Exposure Bounds, and Two-Epoch Gate Comparisons in a Mathematical Model of Oncolytic-Epigenetic Combination Therapy},pdfauthor={Tom Maciejewski}}
 
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt plus 1pt minus 1pt}
-\setlength{\abovedisplayskip}{6pt plus 2pt}
-\setlength{\belowdisplayskip}{6pt plus 2pt}
+\setlength{\parskip}{3.8pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{5.5pt plus 2pt}
+\setlength{\belowdisplayskip}{5.5pt plus 2pt}
 \emergencystretch=1.5em
 
 \newtheorem{theorem}{Theorem}
@@ -17,8 +17,8 @@
 \DeclareRobustCommand{\code}[1]{\texttt{#1}}
 \DeclareRobustCommand{\us}{\_\allowbreak}
 
-\title{The Percolation-to-Mimicry Handover Law: Temporal PKR--ZBP1\\Gating and Z-alpha Decoupling in Oncolytic--Epigenetic Cancer Therapy}
-\author{{\small Crystal-structure translational gates, sub-percolation ceilings, and machine-checked scheduling bounds}\\[1.4ex]
+\title{Conditional Amplification Thresholds, Subthreshold Exposure Bounds,\\and Two-Epoch Gate Comparisons in a Mathematical Model of\\Oncolytic--Epigenetic Combination Therapy}
+\author{{\small Coordinate-proximity audits, well-mixed mass-action inequalities, and Lean 4.35.0 formalization}\\[1.3ex]
 Tom Maciejewski\\[0.3ex]
 \small Independent researcher, New Jersey, USA\\
 \small \href{mailto:tommaciejewski4@gmail.com}{\texttt{tommaciejewski4@gmail.com}}}
@@ -28,191 +28,336 @@ Tom Maciejewski\\[0.3ex]
 \maketitle
 
 \begin{abstract}
-Derepression of dormant Human Endogenous Retroviruses (HERVs) via DNA methyltransferase inhibitors (DNMTis) and blockade of the RNA-editing enzyme ADAR1 aim to inflame immunologically cold, low-mutational-burden solid tumors, yet combining epigenetic ``viral mimicry'' directly with replicating oncolytic viruses yields conflicting outcomes. Here we resolve this paradox by uniting crystal and Cryo-EM atomic geometry (RCSB PDB 2A19 and 5U1D) with analytical mass-action percolation dynamics across microsatellite-stable colorectal cancer (MSS-CRC), KRAS-mutant pancreatic ductal adenocarcinoma (PDAC), and malignant glioblastoma (GBM). In phosphorylated human Protein Kinase R (PKR) bound to eIF2$\alpha$ (PDB 2A19), phosphothreonine TPO~446 forms a four-bond electrostatic hub (Arg413 at $2.67$~\AA{}, Arg307 at $2.91$~\AA{}, Lys304 at $3.14$~\AA{}) that aligns PKR helix $\alpha$G to dock eIF2$\alpha$ (Tyr32--Ser492 at $2.58$~\AA{}) and halt viral translation. Three theorems, machine-checked in Lean 4.35.0, govern viral-epigenetic scheduling. First, simultaneous Day-0 HERV/ADAR1 activation phosphorylates PKR Thr446, inflating the critical tumor density required for viral percolation ($x_{\mathrm{crit}}$) $>8$-fold and collapsing peak viral titers $19\times$--$254\times$. Second, once oncolysis reduces any lesion below $x_{\mathrm{crit}} \approx 3.8\times 10^6$ cells, even antibody-naive serotype rotation suffers negative net growth and a telescoping single-bolus attrition ceiling. Third, delaying HERV/ADAR1--ZBP1 ignition by $72$--$96$ hours---or structurally decoupling PKR shielding from Z-RNA exposure via Z$\alpha$-deleted poxviral E3L (E3L-$\Delta$83N)---bridges super-percolation burst to ZBP1 necroptosis and TAP-exported (PDB 5U1D) HERV clearance.
+Combining replicating oncolytic viruses with epigenetic derepression of endogenous retroviruses or modulation of innate RNA-sensing pathways creates a quantitative trade-off between viral replication capacity and host antiviral or immunogenic responses. This modeling note studies that trade-off at two delimited levels: a static heavy-atom coordinate-proximity audit of RCSB PDB \texttt{2A19} and \texttt{5U1D}, and conditional inequalities for a well-mixed four-state mass-action ODE system paired with a stipulated two-epoch additive score. In human Protein Kinase R (PKR) bound to eIF2$\alpha$ (\texttt{PDB: 2A19}), phosphothreonine \texttt{TPO 446} forms four ion-pair contacts ($\le 3.14$~\AA{}) with \texttt{Arg413}, \texttt{Arg307}, and \texttt{Lys304}, while the \texttt{eIF2$\alpha$}--PKR interface spans $27$ residue pairs within $4.0$~\AA{} ($22$ on PKR helix $\alpha$G, residues $486$--$498$). In human TAP1/TAP2 trapped by HSV-1 ICP47 (\texttt{PDB: 5U1D}), ICP47 contacts $9$ TAP1 and $51$ TAP2 residues within $4.0$~\AA{}. Analytically, we derive: (i) an instantaneous per-virion growth threshold $x_{\mathrm{thresh}}(\phi, t)$ scaling inversely with translational capacity $\phi \in (0, 1]$, separating nonpositive boundary growth from strict interior decay; (ii) a single-bolus exposure bound under uniform subthreshold confinement, plus a conditional positive lower bound on model tumor abundance; and (iii) conditional comparisons for a time-free two-epoch score over four Boolean gate states. Fifteen integer and scaled-sequence counterparts---including fractional contraction $D V_{k+1} + \delta V_k \le D V_k$ ($0 < \delta \le D$)---are checked in Lean~4.35.0, and fourth-order Runge--Kutta trajectories across three hypothetical parameter presets illustrate preset-dependent thresholds without extinction cutoffs, experimental validation, or clinical scheduling claims.
 \end{abstract}
 
-\section{Introduction}
+\section{Introduction and Prior Modeling Context}
 
-Low-mutational-burden solid malignancies such as MSS-CRC, PDAC, and GBM evade cytotoxic T-cell recognition through a dual deficit: scarcity of non-synonymous somatic neoantigens and active suppression of innate nucleic-acid sensing~\cite{Lipatova2021Cancers}. Two independent virological strategies have emerged to overcome this silence. The first injects exogenous \emph{oncolytic viruses}---including non-pathogenic human enteroviruses~\cite{Voroshilova1989}, chick-embryo-adapted Sendai paramyxovirus (Moscow strain)~\cite{Matveeva2016Sendai}, recombinant thymidine-kinase/vaccinia-growth-factor-deleted poxviruses~\cite{Kochneva2016Lact}, and neuro-attenuated herpesviruses~\cite{Todo2022G47,Ling2023CAN3110}---to lyse malignant cells and remodel the tumor microenvironment. The second awakens the \emph{endogenous human virome}: roughly $8\%$ of the human genome comprises fossilized HERVs whose bidirectional transcription under DNMTi treatment generates cytosolic double-stranded RNA (dsRNA), triggering ``viral mimicry''~\cite{Chiappinelli2015ERV,Roulois2015ERV}.
+Well-mixed compartmental ODE models of within-host viral dynamics and oncolytic virotherapy have long established that target-cell-limited viral amplification requires susceptible cell abundance to exceed a critical per-capita reproductive threshold, analogous to a basic reproductive ratio exceeding unity~\cite{Perelson2002,KomarovaWodarz2010}. In the foundational classification of oncolytic virus ODE frameworks by Komarova and Wodarz~\cite{KomarovaWodarz2010}, mass-action (``fast-spread'') models exhibit an explicit susceptible-abundance threshold separating net viral amplification from decay, whereas saturating (``slow-spread'') or spatially structured plaque-expansion models exhibit qualitatively distinct persistence and wave-propagation regimes~\cite{KomarovaWodarz2010,Wodarz2012Spatial}. In particular, an instantaneous growth-sign threshold in a well-mixed mass-action ODE measures per-capita birth--death balance in a homogeneous compartment of total cell count $x(t)$ (measured in cells) and must not be conflated with spatial lattice or continuum percolation~\cite{Wodarz2012Spatial}.
 
-Crucially, over $40\%$ of refractory solid tumors blunt endogenous viral mimicry by overexpressing the interferon-inducible p150 isoform of Adenosine Deaminase Acting on RNA~1 (\textbf{ADAR1})~\cite{Ishizuka2019ADAR1}. ADAR1-p150 performs two distinct immunosuppressive actions: its C-terminal deaminase domain catalyzes adenosine-to-inosine (A-to-I) editing that destabilizes right-handed \emph{A-form dsRNA} (preventing MDA5 and PKR activation)~\cite{Ishizuka2019ADAR1}, while its N-terminal winged-helix-turn-helix \textbf{Z$\alpha$ domain} sequesters left-handed \textbf{Z-form dsRNA (Z-RNA)}, preventing Z-DNA/Z-RNA Binding Protein~1 (\textbf{ZBP1}) from assembling RIPK3--MLKL necroptotic pores~\cite{Zhang2022ZBP1}.
+A central theme of quantitative virotherapy modeling is the trade-off between innate antiviral suppression and antitumor immunity. In a continuum glioma virotherapy model, Friedman \emph{et al.}~\cite{Friedman2006} showed that suppressing host innate antiviral clearance (for example, via cyclophosphamide protocols) increases intratumoral viral burst and replication capacity, whereas intact innate responses prematurely curtail viral spread. Experimental multi-omics profiling of patient-derived glioblastoma (GBM) cultures by Lipatova \emph{et al.}~\cite{Lipatova2021Cancers} further demonstrated marked heterogeneity in type-I interferon (IFN) pathway competence---differentiating cultures with preserved IFN-stimulated gene upregulation that acquire strong antiviral resistance from IFN-defective cultures, with non-monotone relationships between individual antiviral factors and virus sensitivity. Clinically, distinct genetically engineered herpesviral constructs have been evaluated in recurrent GBM, including phase~2 intratumoral administration of G47$\Delta$ (carrying $\gamma 34.5$, \emph{ICP6}, and $\alpha 47$ deletions)~\cite{Todo2022G47} and phase~1 evaluation of CAN-3110 (retaining nestin-promoter-regulated \emph{ICP34.5}, linking post-treatment intratumoral immune activation to patient survival)~\cite{Ling2023CAN3110}.
 
-At first glance, co-administering DNMTi + ADAR1 blockade alongside a live oncolytic virus appears purely synergistic: derepressed HERVs supply shared retroviral peptides to compensate for low somatic tumor mutational burden (TMB), while ADAR1 loss unleashes ZBP1 necroptosis. Yet simultaneous pre-treatment or Day-0 co-administration frequently suppresses viral yields. Why does premature viral mimicry antagonize live virotherapy, and why, conversely, do pure viral monotherapy and multi-serotype rotation~\cite{Voroshilova1989} stall at microscopic residual disease?
+Independently of exogenous virotherapy, pharmacological DNA methyltransferase inhibition (DNMTi) induces bidirectional transcription of endogenous transcripts, including human endogenous retroviruses (HERVs), generating cytosolic double-stranded RNA (dsRNA) and an interferon ``viral mimicry'' response in ovarian and colorectal cancer models~\cite{Chiappinelli2015ERV,Roulois2015ERV}. Genetic loss of the RNA-editing enzyme ADAR1 in mouse tumor models overcomes resistance to immune checkpoint blockade and triggers tumor inflammation and growth arrest via the cytosolic A-form dsRNA sensors MDA5 and Protein Kinase R (PKR)~\cite{Ishizuka2019ADAR1}. Furthermore, Zhang \emph{et al.}~\cite{Zhang2022ZBP1} showed that the N-terminal Z$\alpha$ domain of ADAR1-p150 suppresses accumulation of left-handed Z-form RNA (Z-RNA) and ZBP1-dependent necroptosis, and that the small molecule CBL0137 induces Z-form nucleic acids to activate ZBP1-driven necroptosis in preclinical models. In poxvirology, Koehler \emph{et al.}~\cite{Koehler2021E3L} demonstrated that vaccinia virus E3 (\emph{E3L}), which pairs an N-terminal Z$\alpha$ domain with a C-terminal A-form dsRNA-binding domain, prevents Z-RNA sensing to block ZBP1-dependent necroptosis during infection.
 
-This paper establishes the structural and mathematical law governing exogenous--endogenous viral synergy:
+These mechanistic studies motivate a purely mathematical question: in a well-mixed mass-action model where an exogenous intervention simultaneously reduces viral translational capacity from $\phi_{\mathrm{open}}$ to $\phi_{\mathrm{clamp}} < \phi_{\mathrm{open}}$ while activating a nonviral cell-death and antigen-priming pathway, how do instantaneous viral growth thresholds, subthreshold single-bolus lytic exposure bounds, and fixed-duration pulse onset times behave? None of the cited biological studies~\cite{Chiappinelli2015ERV,Roulois2015ERV,Ishizuka2019ADAR1,Zhang2022ZBP1,Koehler2021E3L} tests combined oncolytic--epigenetic scheduling across human malignancies or establishes quantitative ODE parameters. Accordingly, we formulate a conditional mathematical modeling and formal-verification study with four delimited contributions:
 \begin{enumerate}
-\item \textbf{Atomic gates of translational arrest and peptide export (Section~\ref{sec:struct}).} Heavy-atom coordinate analysis of human PKR bound to eIF2$\alpha$ (\texttt{PDB: 2A19})~\cite{Dar2005PKR} and human TAP1/TAP2 inhibited by herpesviral ICP47 (\texttt{PDB: 5U1D})~\cite{Oldham2016TAP} quantifies the exact sub-\AA ngstr\"om salt-bridge hub (\texttt{TPO 446}) locking viral translational arrest and the 60-contact plug governing endoplasmic-reticulum export of awakened HERV peptides.
-\item \textbf{The critical percolation inflation and sub-percolation ceiling laws (Section~\ref{sec:math}).} Theorem~\ref{thm:pkr} proves that premature PKR Thr446 phosphorylation inflates the mass-action tumor density floor $x_{\mathrm{crit}}(\phi_{\mathrm{PKR}})$ inversely with unphosphorylated eIF2$\alpha$ capacity $\phi_{\mathrm{PKR}}$, trapping clinical lesions ($10^6$--$3\times 10^7$ cells) in immediate viral decay. Theorem~\ref{thm:sub} proves that once tumor abundance drops below $x_{\mathrm{crit}}(1)$, \emph{every} replicating viral serotype---even with zero neutralizing antibodies---obeys a telescoping single-hit attrition bound and cannot finish eradication alone.
-\item \textbf{Temporal $+72$--$96$~h handover and Z$\alpha$ structural decoupling (Sections~\ref{sec:handover}--\ref{sec:pancancer}).} Theorem~\ref{thm:pareto} proves that staging an un-clamped super-percolation burst before firing HERV/ZBP1 necroptosis strictly dominates simultaneous dosing, while deleting only the N-terminal Z$\alpha$ domain of poxviral E3L (\texttt{E3L-$\Delta$83N}~\cite{Koehler2021E3L}) structurally decouples PKR shielding from Z-RNA exposure to achieve Pareto-optimal clearance across MSS-CRC, PDAC, and GBM.
-\item \textbf{Machine-checked Lean 4.35.0 proofs (Section~\ref{sec:lean}).} All ten exact algebraic and discrete-sum theorems are verified in Lean~4 core (\texttt{Init} only, zero \texttt{sorry}, zero added axioms)~\cite{Lean4}.
+\item \textbf{Coordinate-derived heavy-atom proximity audit (Section~\ref{sec:struct}).} From Model~1 heavy-atom coordinates of human PKR--eIF2$\alpha$ (\texttt{PDB: 2A19})~\cite{Dar2005PKR} and HSV-1 ICP47--TAP1/TAP2 (\texttt{PDB: 5U1D})~\cite{Oldham2016TAP,Oldham2016eLife}, we tabulate residue-pair contact counts ($\le 4.0$ and $\le 4.2$~\AA{}), whole-chain versus helix-$\alpha$G subsets, and direct-lookup Euclidean distances, separating geometric proximity from functional extrapolation.
+\item \textbf{Conditional mass-action threshold and subthreshold exposure inequalities (Section~\ref{sec:math}).} For an explicitly specified four-state ODE system, Theorem~\ref{thm:threshold} characterizes the instantaneous amplification threshold $x_{\mathrm{thresh}}(\phi, t)$ and separates closed-boundary nonpositive growth ($\dot{V} \le 0$) from open-interior strict decay ($\dot{V} < 0$). Theorem~\ref{thm:subthreshold} establishes a single-bolus lytic-exposure ceiling under uniform future subthreshold confinement and proves a conditional positive lower bound on $x(T)$ under an explicit nonviral growth-dominance hypothesis.
+\item \textbf{Algebraic comparisons of a stipulated two-epoch surrogate score (Section~\ref{sec:score}).} Theorem~\ref{thm:score} characterizes exact score differences and finite-lattice maximization for a postulated time-free additive functional over four Boolean gate pairs, explicitly separated from ODE trajectory endpoints and biological realizability.
+\item \textbf{Auditable Lean~4.35.0 formalization and knot-aligned RK4 scenarios (Sections~\ref{sec:sim}--\ref{sec:lean}).} Fifteen integer and scaled-sequence theorems (including non-degenerate fractional contraction $D V_{k+1} + \delta V_k \le D V_k$) are checked in Lean~4 core~\cite{Lean4} and mapped in a four-column evidence ledger (Table~\ref{tab:ledger}), alongside read-only Python RK4 verification (\code{anc/verify\_and\_plot\_handover.py}) across three hypothetical parameter presets.
 \end{enumerate}
 
-\section{Atomic Coordinate Analysis of the PKR and TAP Gates}\label{sec:struct}
+\section{Coordinate-Proximity Audit of \texttt{PDB: 2A19} and \texttt{PDB: 5U1D}}\label{sec:struct}
 
-Model~1 non-water heavy atoms (primary conformer \texttt{alt\_id} \texttt{.} or \texttt{A}) were analyzed from the experimental coordinate files of the human PKR catalytic dimer complexed with eIF2$\alpha$ (\texttt{PDB: 2A19}, $2.5$~\AA{} X-ray crystallography)~\cite{Dar2005PKR} and the human TAP1/TAP2 ABC peptide transporter inhibited by HSV-1 ICP47 (\texttt{PDB: 5U1D}, $4.0$~\AA{} Cryo-EM)~\cite{Oldham2016TAP} via \code{anc/pdb\_interface\_coords\_23.json} and \code{anc/verify\_and\_plot\_handover.py} (Table~\ref{tab:pdb23} and Figure~\ref{fig:gates}a).
+To document the static structural geometry motivating the translational-clamp and peptide-transporter terms in our model, Model~1 non-water protein heavy atoms (primary conformer \texttt{alt\_id} \texttt{.} or \texttt{A}) were audited from the RCSB PDB mmCIF depositions for the human PKR catalytic domain bound to eIF2$\alpha$ (\texttt{PDB: 2A19}, $2.5$~\AA{} X-ray crystallography; mmCIF SHA-256 prefix \texttt{9917ea4f3868})~\cite{Dar2005PKR} and human TAP1/TAP2 bound to HSV-1 ICP47 (\texttt{PDB: 5U1D}, $4.0$~\AA{} cryo-EM; mmCIF SHA-256 prefix \texttt{65171da661da})~\cite{Oldham2016eLife}. Note that \texttt{PDB: 5U1D} derives from the $4.0$~\AA{} cryo-EM structure reported by Oldham, Grigorieff, and Chen~\cite{Oldham2016eLife}, refining the $6.5$~\AA{} cryo-EM mechanism earlier reported by Oldham \emph{et al.}~\cite{Oldham2016TAP}.
+
+\textbf{Coordinate-slice provenance and metric definitions.} The repository file \code{anc/pdb\us interface\us coords\us 23.json} (SHA-256 prefix \texttt{151ca9341988}) stores all $3{,}479$ Model~1 protein heavy atoms of \texttt{2A19} Chains~A and~B, together with all heavy atoms of \texttt{5U1D} Chain~X (ICP47) and all TAP1/TAP2 (Chains~A/B) residues having any heavy atom within $7.5$~\AA{} of Chain~X ($1{,}622$ atoms). Because $7.5~\text{\AA} > 4.2~\text{\AA}$, this slice is exact for all inter-chain pair counts up to $4.2$~\AA{}, whereas whole-transporter properties outside the $7.5$~\AA{} ICP47 neighborhood are not represented. In Table~\ref{tab:pdb23} and Figure~\ref{fig:gates}a, every pair of nitrogen or oxygen heavy atoms within Euclidean distance $d \le 3.5$~\AA{} is recorded strictly as an \emph{N/O heavy-atom proximity pair}: because hydrogens are absent and no donor--acceptor or angular criteria are applied, N/O proximity is a necessary geometric screen rather than a validated hydrogen-bond count (for example, \texttt{ICP47 Leu51.O--TAP1 Ser372.O} at $3.00$~\AA{} is a backbone carbonyl--carbonyl proximity contact, not a hydrogen bond). Similarly, opposite-charge side-chain/phosphate heavy-atom pairs within $4.0$~\AA{} are reported as \emph{ion-pair residue candidates}. Every atomic distance reported below is computed by direct \texttt{(chain, residue, atom)} lookup in \code{anc/pdb\us interface\us coords\us 23.json} and matches \code{anc/certificate\us handover.json} to $0.01$~\AA{}.
 
 \begin{table}[ht]
 \centering
-\caption{Empirical heavy-atom interface summary computed at uniform $4.0$~\AA{} cutoff from RCSB PDB Model~1 coordinates (\code{anc/pdb\_interface\_coords\_23.json}, \code{anc/verify\_and\_plot\_handover.py}). Asterisks denote electrostatic salt-bridge/phosphate-hub pairs.}
+\caption{Coordinate-derived heavy-atom proximity summary from Model~1 of \texttt{PDB: 2A19}~\cite{Dar2005PKR} and \texttt{PDB: 5U1D}~\cite{Oldham2016eLife} (\code{anc/verify\_and\_plot\_handover.py}). N/O proximity pairs count all $\mathrm{N/O}\cdots\mathrm{N/O}$ atom pairs at Euclidean distance $\le 3.5$~\AA{} without hydrogen or angle filtering; asterisks mark ion-pair candidates.}
 \label{tab:pdb23}
 \smallskip
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcccl@{}}
 \toprule
-PDB ID & Macromolecular Interface & Res.\ Pairs ($\le 4.0$~\AA) & Atom H-Bonds ($\le 3.5$~\AA) & Salt-Bridge Pairs & Key Verified Atomic Contacts (\AA) \\
+PDB & Evaluated Region Pair & Res.\ Pairs ($\le 4.0$~\AA) & N/O Pairs ($\le 3.5$~\AA) & Ion-Pair Res.\ & Direct-Lookup Heavy-Atom Distances (\AA) \\
 \midrule
-\texttt{2A19} & \texttt{PKR TPO446} intramolecular hub & 6 & 5 & 3 & \texttt{O2P--Arg413}* ($2.67$), \texttt{O3P--Arg307}* ($2.91$), \texttt{Lys304}* ($3.14$) \\
-\texttt{2A19} & \texttt{eIF2$\alpha$ (A)} $\leftrightarrow$ \texttt{PKR $\alpha$G (B)} & 27 & 10 & 2 & \texttt{Tyr32--Ser492} ($2.58$), \texttt{Glu28--Leu452} ($2.68$), \texttt{Lys79--Glu490}* ($2.94$) \\
-\texttt{5U1D} & \texttt{ICP47 (X)} $\leftrightarrow$ \texttt{TAP1 (A)} & 9 & 5 & 0 & \texttt{Asn14--Gln456} ($2.89$), \texttt{Leu51--Ser372} ($3.00$), \texttt{Lys31--Ser298} ($3.33$) \\
-\texttt{5U1D} & \texttt{ICP47 (X)} $\leftrightarrow$ \texttt{TAP2 (B)} & 51 & 19 & 4 & \texttt{Arg26--Asp432}* ($2.65$), \texttt{Arg26--Asn436} ($2.68$), \texttt{Pro55--Tyr477} ($2.72$) \\
+\texttt{2A19} & \texttt{PKR TPO446 (B)} $\leftrightarrow$ \texttt{PKR (B, $|i-446|>1$)} & 6 & 5 & 3 & \texttt{O2P--Arg413.NH1}* ($2.67$), \texttt{O1P--Arg413.NH2}* ($2.86$), \texttt{O3P--Arg307.NH2}* ($2.91$), \texttt{O3P--Lys304.NZ}* ($3.14$) \\
+\texttt{2A19} & \texttt{eIF2$\alpha$ (A, whole)} $\leftrightarrow$ \texttt{PKR (B, whole)} & 27 ($32$ at $4.2$~\AA) & 10 & 2 & \texttt{Tyr32.OH--Ser492.OG} ($2.58$), \texttt{Glu28.OE2--Leu452.N} ($2.68$), \texttt{Lys79.NZ--Glu490.OE1}* ($2.94$), \texttt{Asp486.OD1}* ($3.00$) \\
+\texttt{2A19} & \texttt{eIF2$\alpha$ (A, whole)} $\leftrightarrow$ \texttt{PKR $\alpha$G (B, 486--498)} & 22 & 7 & 2 & Subset of whole-chain interface localized to PKR C-lobe helix $\alpha$G (\texttt{Asp486}--\texttt{Lys498}) \\
+\texttt{5U1D} & \texttt{ICP47 (X)} $\leftrightarrow$ \texttt{TAP1 (A)} & 9 & 5 & 0 & \texttt{Asn14.ND2--Gln456.OE1} ($2.89$), \texttt{Leu51.O--Ser372.O} ($3.00$), \texttt{Lys31.NZ--Ser298.OG} ($3.33$) \\
+\texttt{5U1D} & \texttt{ICP47 (X)} $\leftrightarrow$ \texttt{TAP2 (B)} & 51 & 19 & 4 & \texttt{Arg26.NH1--Asp432.OD2}* ($2.65$), \texttt{Arg26.NH1--Asn436.OD1} ($2.68$), \texttt{Pro55.O--Tyr477.OH} ($2.72$), \texttt{Ala40.O--Asn250.ND2} ($2.73$) \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\subsection{The PKR pThr446 Electrostatic Hub and eIF2$\alpha$ Pedestal (\texttt{PDB: 2A19})}
-When unedited A-form dsRNA accumulates in the cytoplasm---either from viral replication or premature DNMTi/ADAR1i derepression of inverted Alu and HERV elements~\cite{Chiappinelli2015ERV,Ishizuka2019ADAR1}---PKR monomers dimerize back-to-back across their N-lobes and autophosphorylate activation-loop \textbf{Thr446}. In \texttt{PDB: 2A19} (Chain~B), phosphorylated \texttt{TPO 446} organizes the active kinase conformation across 6 non-adjacent residue contacts ($\le 4.0$~\AA{}) via a three-residue, four-bond electrostatic triad: its phosphate oxygens bind catalytic-loop \texttt{Arg413.NH1} ($2.67$~\AA{}) and \texttt{Arg413.NH2} ($2.86$~\AA{}) alongside helix-$\alpha$C \texttt{Arg307.NH2} ($2.91$~\AA{}) and \texttt{Lys304.NZ} ($3.14$~\AA{}).
+\textbf{Structural observations versus modeling assumptions.} In \texttt{PDB: 2A19}, activation-loop phosphothreonine \texttt{TPO 446} in PKR Chain~B contacts $6$ non-adjacent PKR residues within $4.0$~\AA{}, including four phosphate-to-side-chain ion-pair contacts with \texttt{Arg413} ($2.67$ and $2.86$~\AA{}), \texttt{Arg307} ($2.91$~\AA{}), and \texttt{Lys304} ($3.14$~\AA{}). Across the intermolecular complex, whole Chain~A (\texttt{eIF2$\alpha$}) and whole Chain~B (PKR catalytic domain) form $27$ residue-pair contacts within $4.0$~\AA{} ($32$ within $4.2$~\AA{}) and $10$ N/O proximity pairs ($\le 3.5$~\AA{}). Restricting Chain~B specifically to helix $\alpha$G (residues $486$--$498$) accounts for $22$ of the $27$ residue pairs and $7$ of the $10$ N/O proximity pairs (including \texttt{Tyr32.OH--Ser492.OG} at $2.58$~\AA{} and the bifurcated ion-pair candidate \texttt{Lys79.NZ--Glu490.OE1}/\texttt{Asp486.OD1} at $2.94$ and $3.00$~\AA{}), while $5$ residue pairs (including \texttt{Glu28.OE2--Leu452.N} at $2.68$~\AA{}) involve PKR activation-segment residues outside $\alpha$G. Direct sequence inspection of \texttt{2A19} Chain~A confirms that residues $49$--$56$ (spanning the phosphorylation target \texttt{Ser51}) lack modeled atomic coordinates between \texttt{Ser48} and \texttt{Ser57}, consistent with crystallographic disorder described by Dar, Dever, and Sicheri~\cite{Dar2005PKR}; static absence of coordinates does not by itself identify a unique conformational trajectory or determine a numerical translation fraction $\phi_{\mathrm{clamp}}$.
 
-This phosphate lock positions PKR C-lobe helix $\alpha$G (\texttt{Asp486}--\texttt{Ser492}) into a precision docking pedestal that captures \texttt{eIF2$\alpha$} (Chain~A) across 27 residue pairs ($\le 4.0$~\AA{}; 32 pairs at $\le 4.2$~\AA{}) and 10 polar hydrogen bonds, anchored by \texttt{eIF2$\alpha$ Tyr32.OH $\leftrightarrow$ PKR Ser492.OG} ($2.58$~\AA{}), \texttt{Glu28.OE2 $\leftrightarrow$ Leu452.N} ($2.68$~\AA{}), and the bifurcated salt bridge \texttt{eIF2$\alpha$ Lys79.NZ $\leftrightarrow$ PKR Glu490.OE1} ($2.94$~\AA{}) and \texttt{Asp486.OD1} ($3.00$~\AA{}). Coordinate inspection confirms that \texttt{eIF2$\alpha$} electron density terminates at \texttt{Ser48} and resumes at \texttt{Ser57}: pedestal engagement locally melts the \texttt{Ser51} loop into the \texttt{AMP-PNP}/\texttt{Mg}$^{2+}$ catalytic cleft, converting eIF2$\alpha$ into a competitive inhibitor of eIF2B and clamping global cap- and IRES-dependent viral translation to a residual fraction $\phi_{\mathrm{clamp}} \ll 1$.
+In \texttt{PDB: 5U1D}, HSV-1 ICP47 (Chain~X, modeled residues $2$--$55$) contacts $9$ TAP1 residues and $51$ TAP2 residues within $4.0$~\AA{} ($60$ total residue pairs; $24$ N/O proximity pairs $\le 3.5$~\AA{}), trapping the transporter in an inward-facing inactive conformation~\cite{Oldham2016TAP,Oldham2016eLife}. This static inhibited complex motivates treating absence of ICP47-like blockade as a structural prerequisite when modeling MHC-I peptide presentation, but an inhibited structure does not demonstrate functional transport rates or clinical clearance of specific HERV peptides.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_pkr_tap_gates.pdf}
-\caption{\textbf{(a)} Empirical sub-\AA ngstr\"om polar contacts computed from Model~1 heavy atoms of \texttt{PDB: 2A19} (PKR \texttt{TPO 446} activation hub in yellow; PKR--eIF2$\alpha$ pedestal in blue) and \texttt{PDB: 5U1D} (HSV-1 ICP47 hairpin stapling human TAP1/TAP2 in orange). \textbf{(b)} Hyperbolic inflation of the critical tumor percolation density $x_{\mathrm{crit}}(\phi_{\mathrm{PKR}}) = \gamma/(b\,\phi_{\mathrm{PKR}}\,\beta)$ (Theorem~\ref{thm:pkr}). Day-0 PKR phosphorylation ($\phi_{\mathrm{clamp}} = 0.12$) raises $x_{\mathrm{crit}}$ $8.33$-fold from $3.85\times 10^6$ to $3.21\times 10^7$ cells, trapping clinical lesions ($2.5\times 10^7$ cells) in subcritical viral decay.}
+\caption{\textbf{(a)} Direct-lookup heavy-atom Euclidean distances ($\le 3.5$~\AA{} dashed reference line) from Model~1 of \texttt{PDB: 2A19} (\texttt{TPO 446} intramolecular ion-pair candidates in yellow; \texttt{eIF2$\alpha$}--PKR intermolecular N/O proximity pairs in blue) and \texttt{PDB: 5U1D} (ICP47--TAP1/TAP2 proximity pairs in orange); asterisks denote ion-pair candidates. \textbf{(b)} Preset-dependent initial viral amplification threshold $x_{\mathrm{thresh}}(\phi, 0) = \gamma/(b\,\phi\,\beta)$ (Theorem~\ref{thm:threshold}, $\alpha_{\mathrm{Ab}}(0)=0$) across translational capacity $\phi \in [0.08, 1.00]$ for hypothetical Presets~A, B, and~C. Relative to $x(0) = 2.5\times 10^7$ cells (dashed horizontal line), $\phi = \phi_{\mathrm{clamp}}$ (circles) places Presets~A ($3.21\times 10^7$) and~C ($2.52\times 10^7$) above $x(0)$ ($\dot{V}(0) < 0$), whereas Preset~B ($2.23\times 10^7$) remains below $x(0)$ ($\dot{V}(0) > 0$).}
 \label{fig:gates}
 \end{figure}
 
-\subsection{Uncorking TAP1/TAP2 for Awakened HERV Public Antigens (\texttt{PDB: 5U1D})}
-Once HERV open reading frames (\emph{HERV-H}, \emph{HERV-K} \emph{gag}/\emph{env}) are translated in low-TMB tumors, proteasomal peptides must enter the endoplasmic reticulum via the \textbf{TAP1/TAP2} transporter to load MHC Class~I. In \texttt{PDB: 5U1D}~\cite{Oldham2016TAP}, wild-type HSV-1 \texttt{ICP47} (Chain~X, residues $2$--$55$) wedges an $\alpha$-helical hairpin across \emph{both} \texttt{TAP1} (9 residue pairs $\le 4.0$~\AA{}, 5 H-bonds; \texttt{Asn14--Gln456} at $2.89$~\AA{}) and \texttt{TAP2} (51 residue pairs $\le 4.0$~\AA{}, 19 H-bonds, 4 salt-bridge pairs; \texttt{Arg26--Asp432} salt bridge at $2.65$~\AA{}, \texttt{Pro55--Tyr477} at $2.72$~\AA{}), deadlocking peptide transport across 60 total residue pairs and 24 polar hydrogen bonds. Deleting $\alpha 47$ (as in clinical G47$\Delta$~\cite{Todo2022G47} and T-VEC/RP1) or employing naturally TAP-sparing picornaviruses, paramyxoviruses~\cite{Matveeva2016Sendai}, or poxviruses~\cite{Kochneva2016Lact} leaves this conduit unobstructed for HERV public-neoantigen export.
+\section{Well-Mixed Four-State ODE System and Conditional Inequalities}\label{sec:math}
 
-\section{The Percolation-to-Mimicry Handover Theorems}\label{sec:math}
-
-Consider a tumor lesion of viable cell abundance $x(t) \ge 0$ exposed to an oncolytic virus $V(t) \ge 0$ with intrinsic burst factor $b > 0$, infectivity $\beta > 0$, baseline clearance $\gamma > 0$, time-dependent neutralizing antibody clearance $\alpha_{\mathrm{Ab}}(t) \ge 0$, and PKR-regulated translational capacity $\phi_{\mathrm{PKR}}(t) \in (0, 1]$:
+Consider a well-mixed compartment containing viable tumor cell abundance $x(t) > 0$ (in cells), free oncolytic virion abundance $V(t) \ge 0$ (in virions), dimensionless effector T-cell activity $T_c(t) \ge 0$, and dimensionless neutralizing antibody activity $A_b(t) \ge 0$. Let $t = 0$ denote the time at which a viral bolus $V_0 > 0$ is introduced, and let $u_{\mathrm{clamp}}(t), u_Z(t) \in \{0, 1\}$ denote piecewise-constant binary indicators specifying whether translational clamping and nonviral mimicry/necroptosis pathways are active at time $t$. Define the effective translational capacity $\phi(t)$, nonviral Z-RNA/necroptotic per-capita death rate $\kappa_Z(t, V)$, antigen-presentation weight $H(t)$, checkpoint multiplier $\Pi_{\mathrm{PD1}}(t)$, and antibody clearance rate $\alpha_{\mathrm{Ab}}(t)$ by
 \begin{align}
-\dot{x} &= r x\left(1 - \frac{x}{K}\right) - \beta V x - \kappa_Z(t)\,x - \frac{\eta_T H(t)\,\Pi_{\mathrm{PD1}}(t)\,T_c x}{1 + x/M}, \label{eq:x_hand}\\
-\dot{V} &= \Big(b\,\phi_{\mathrm{PKR}}(t)\,\beta\,x - \gamma - \alpha_{\mathrm{Ab}}(t)\Big)V, \label{eq:v_hand}
+\phi(t) &= \bigl(1 - u_{\mathrm{clamp}}(t)\bigr)\phi_{\mathrm{open}} + u_{\mathrm{clamp}}(t)\,\phi_{\mathrm{clamp}}, \qquad \kappa_Z(t, V) = u_Z(t)\!\left(\kappa_{Z,0} + \kappa_{Z,V}\frac{V}{V + V_Z}\right), \label{eq:gates}\\
+H(t) &= H_0 + u_Z(t)\,H_{\mathrm{mim}}, \qquad \Pi_{\mathrm{PD1}}(t) = 1 + (\Pi_{\max} - 1)\mathbf{1}_{t \ge t_{\mathrm{PD1}}}, \qquad \alpha_{\mathrm{Ab}}(t) = \kappa_{\mathrm{Ab}}\,A_b(t). \label{eq:aux}
 \end{align}
-where $\kappa_Z(t) \ge 0$ is the cell-autonomous ZBP1--RIPK3--MLKL necroptosis rate driven by unmasked Z-RNA~\cite{Zhang2022ZBP1} and $H(t) > 0$ is TAP-exported HERV + somatic antigen density.
+On every open subinterval between switching times, the state vector $(x, V, T_c, A_b)$ evolves according to the coupled ODE system implemented verbatim in \code{anc/verify\_and\_plot\_handover.py}:
+\begin{align}
+\dot{x} &= r x\left(1 - \frac{x}{K}\right) - \beta V x - \kappa_Z(t, V)\,x - \frac{\eta_T H(t)\,\Pi_{\mathrm{PD1}}(t)\,T_c\,x}{1 + x/M}, \label{eq:x}\\
+\dot{V} &= \Bigl(b\,\phi(t)\,\beta\,x - \gamma - \alpha_{\mathrm{Ab}}(t)\Bigr)V, \label{eq:v}\\
+\dot{T}_c &= \sigma_T \left(\frac{\beta V x}{S_V} + \frac{\kappa_Z(t, V)\,x}{S_Z}\right)\frac{H(t)\,\Pi_{\mathrm{PD1}}(t)}{1 + T_c / T_{\mathrm{sat}}} - \delta_T T_c, \label{eq:tc}\\
+\dot{A}_b &= \mathbf{1}_{t \ge t_{\mathrm{Ab}}}\,k_{\mathrm{Ab}}\bigl(A_{\max} - A_b\bigr), \label{eq:ab}
+\end{align}
+with positive constants $r, K, \beta, b, \gamma, V_Z, \eta_T, M, \sigma_T, S_V, S_Z, T_{\mathrm{sat}}, \delta_T, k_{\mathrm{Ab}}, A_{\max}, H_0 > 0$, $0 < \phi_{\mathrm{clamp}} < \phi_{\mathrm{open}} \le 1$, $\kappa_{Z,0}, \kappa_{Z,V}, H_{\mathrm{mim}}, \kappa_{\mathrm{Ab}} \ge 0$, and $\Pi_{\max} \ge 1$. For any pulse onset time $\tau \in \mathbb{R}$, integration starts at $t_0 = \min(0, \tau)$ from $x(t_0) = x_0 > 0$, $T_c(t_0) = T_{c,0} \ge 0$, $A_b(t_0) = 0$, with $V(t) \equiv 0$ on $[t_0, 0)$ when $\tau < 0$ and viral bolus injection $V(0^+) = V_0 > 0$ at $t = 0$. Because $\dot{x} = x\,F(t, x, V, T_c)$ with continuous bounded $F$ on bounded trajectories, $x(t) > 0$ holds strictly for all finite $t \ge t_0$.
 
-\begin{theorem}[PKR threshold inflation and the premature-abort band]\label{thm:pkr}
-From Eq.~\eqref{eq:v_hand}, instantaneous viral self-amplification ($\dot{V}(t) > 0$ for $V > 0$) holds if and only if $x(t)$ exceeds the critical percolation density
-\begin{equation}\label{eq:xcrit}
-x_{\mathrm{crit}}(\phi_{\mathrm{PKR}}, t) = \frac{\gamma + \alpha_{\mathrm{Ab}}(t)}{b\,\phi_{\mathrm{PKR}}\,\beta}.
+\begin{theorem}[Conditional amplification threshold and closed- versus open-band behavior]\label{thm:threshold}
+Assume $b, \beta > 0$, $0 < \phi_{\mathrm{clamp}} < \phi_{\mathrm{open}}$, and $\gamma + \alpha_{\mathrm{Ab}}(t) > 0$ at time $t$ with $V(t) > 0$. Define the instantaneous mass-action viral amplification threshold (in cells) by
+\begin{equation}\label{eq:xthresh}
+x_{\mathrm{thresh}}(\phi, t) := \frac{\gamma + \alpha_{\mathrm{Ab}}(t)}{b\,\phi\,\beta}.
 \end{equation}
-If premature Day-0 DNMTi/ADAR1 blockade reduces translational capacity from $\phi_{\mathrm{open}}$ to $\phi_{\mathrm{clamp}} \in (0, \phi_{\mathrm{open}})$, then $x_{\mathrm{crit}}$ strictly inflates by the factor $\phi_{\mathrm{open}}/\phi_{\mathrm{clamp}} > 1$. Every lesion whose initial cellularity lies in the premature-abort band
-\begin{equation}\label{eq:band}
+Then:
+\begin{enumerate}
+\item \emph{Exact sign trichotomy:} $\dot{V}(t) > 0 \iff x(t) > x_{\mathrm{thresh}}(\phi(t), t)$, $\dot{V}(t) = 0 \iff x(t) = x_{\mathrm{thresh}}(\phi(t), t)$, and $\dot{V}(t) < 0 \iff x(t) < x_{\mathrm{thresh}}(\phi(t), t)$.
+\item \emph{Threshold inflation ratio:} Replacing $\phi_{\mathrm{open}}$ by $\phi_{\mathrm{clamp}}$ strictly increases the threshold by the exact factor $x_{\mathrm{thresh}}(\phi_{\mathrm{clamp}}, t) / x_{\mathrm{thresh}}(\phi_{\mathrm{open}}, t) = \phi_{\mathrm{open}} / \phi_{\mathrm{clamp}} > 1$.
+\item \emph{Initial abort band under zero initial antibody clearance:} At $t = 0$, assuming $\alpha_{\mathrm{Ab}}(0) = 0$ (so $x_{\mathrm{thresh}}(\phi, 0) = \gamma/(b\,\phi\,\beta)$), any initial cell abundance satisfying the half-open inequality
+\begin{equation}\label{eq:band_closed}
 \frac{\gamma}{b\,\phi_{\mathrm{open}}\,\beta} < x(0) \le \frac{\gamma}{b\,\phi_{\mathrm{clamp}}\,\beta}
 \end{equation}
-amplifies supercritically ($\dot{V}(0) > 0$) under un-clamped viral dosing ($\phi_{\mathrm{open}}$), yet undergoes immediate viral decay ($\dot{V}(0) \le 0$) under simultaneous Day-0 co-administration ($\phi_{\mathrm{clamp}}$).
-\end{theorem}
-
-\begin{proof}
-At $t=0$ ($\alpha_{\mathrm{Ab}}(0) = 0$), $\dot{V}(0)/V(0) = b\phi_{\mathrm{PKR}}\beta x(0) - \gamma$, which is strictly positive iff $x(0) > \gamma/(b\phi_{\mathrm{PKR}}\beta)$. Since $0 < \phi_{\mathrm{clamp}} < \phi_{\mathrm{open}}$ and $b,\beta,\gamma > 0$, the reciprocal inequality $x_{\mathrm{crit}}(\phi_{\mathrm{open}},0) < x_{\mathrm{crit}}(\phi_{\mathrm{clamp}},0)$ has exact ratio $\phi_{\mathrm{open}}/\phi_{\mathrm{clamp}}$, and any $x(0)$ satisfying Eq.~\eqref{eq:band} yields $b\phi_{\mathrm{open}}\beta x(0) - \gamma > 0 \ge b\phi_{\mathrm{clamp}}\beta x(0) - \gamma$.
-\end{proof}
-
-\begin{theorem}[Sub-percolation serotype-rotation attrition ceiling]\label{thm:sub}
-Suppose prior therapy reduces residual tumor abundance into a sub-percolation micrometastatic band $x(t) \le x_{\max} < \gamma/(b\,\phi_{\mathrm{open}}\,\beta)$ on $[t_1, \infty)$, so that $\delta \equiv \gamma - b\,\phi_{\mathrm{open}}\,\beta\,x_{\max} > 0$. Then \emph{every} newly administered replicating viral serotype $V_{\mathrm{new}}$---even with zero pre-existing neutralizing antibodies ($\alpha_{\mathrm{Ab}} \equiv 0$) and full translational capacity ($\phi_{\mathrm{PKR}} \equiv \phi_{\mathrm{open}}$)---decays exponentially at rate at least $\delta$, and its cumulative lytic hazard over all future time is bounded above by a finite single-bolus ceiling:
-\begin{equation}\label{eq:ceiling}
-\dot{V}_{\mathrm{new}}(t) \le -\delta\,V_{\mathrm{new}}(t), \qquad \int_{t_1}^{\infty} \beta\,V_{\mathrm{new}}(t)\,\mathrm{d}t \le \frac{\beta\,V_{\mathrm{new}}(t_1)}{\delta}.
-\end{equation}
-Consequently, in the absence of density-independent cell death ($\kappa_Z > 0$) or saturating immune clearance exceeding $r$, a single sub-percolation viral bolus can reduce residual tumor mass by at most the fixed factor $\exp\big(-\beta V_{\mathrm{new}}(t_1)/\delta\big) > 0$ and cannot achieve $x(t) \to 0$.
-\end{theorem}
-
-\begin{proof}
-For all $t \ge t_1$, $\alpha_{\mathrm{Ab}}(t) \ge 0$ and $x(t) \le x_{\max}$ imply $\dot{V}_{\mathrm{new}} \le (b\phi_{\mathrm{open}}\beta x_{\max} - \gamma)V_{\mathrm{new}} = -\delta V_{\mathrm{new}}$. Integrating gives $V_{\mathrm{new}}(t) \le V_{\mathrm{new}}(t_1)e^{-\delta(t-t_1)}$, whose integral over $[t_1,\infty)$ is $V_{\mathrm{new}}(t_1)/\delta$, establishing Eq.~\eqref{eq:ceiling}.
-\end{proof}
-
-\section{Temporal Handover and Poxviral Z$\alpha$ Structural Decoupling}\label{sec:handover}
-
-Theorems~\ref{thm:pkr} and~\ref{thm:sub} explain why exogenous viruses and endogenous viral mimicry are complementary halves of a two-stage relay rather than simultaneous substitutes:
-\begin{itemize}
-\item \textbf{Super-percolation regime ($x > x_{\mathrm{crit}}(\phi_{\mathrm{open}})$, Days~$0$--$3.5$):} Keeping ADAR1 active ($\phi_{\mathrm{PKR}} = \phi_{\mathrm{open}} \approx 1$) keeps the \texttt{2A19} PKR gate open, minimizing $x_{\mathrm{crit}}$ to $\sim 3.8\times 10^6$ cells and allowing exponential viral amplification ($10^6 \to 10^9$ virions) across the lesion.
-\item \textbf{Handover regime ($t^* \approx 72$--$96$~h, as $x \to x_{\mathrm{crit}}$):} Administering pulse DNMTi + ADAR1/Z-RNA activation at peak intratumoral viral RNA load converts both accumulated viral duplexes and derepressed HERV LTRs into left-handed \textbf{Z-RNA}, firing density-independent \textbf{ZBP1--RIPK3--MLKL necroptosis} ($\kappa_Z > 0$)~\cite{Zhang2022ZBP1} while pumping public HERV peptides through open TAP1/2 (\texttt{5U1D}) to clear the $< 3.8\times 10^6$-cell sub-percolation remnant via CD8+ CTLs.
-\end{itemize}
-
-Remarkably, comparative structural virology offers a second, single-vector solution that eliminates timing fragility altogether. Across mammalian and viral proteomes, only three core innate regulators possess functional winged-helix-turn-helix \textbf{Z$\alpha$} domains: host ADAR1-p150, host ZBP1, and \textbf{Vaccinia virus E3} (\emph{E3L} gene), which fuses an N-terminal Z$\alpha$ domain (residues $1$--$83$) to a C-terminal A-form dsRNA-binding domain (residues $100$--$190$)~\cite{Koehler2021E3L}. Truncating or mutating only the N-terminal Z$\alpha$ domain (\texttt{E3L-$\Delta$83N}) leaves the C-terminal dsRBM intact to sequester A-form dsRNA away from PKR (maintaining $\phi_{\mathrm{PKR}} \approx \phi_{\mathrm{open}}$), while failing to hide Z-RNA from ZBP1 ($\kappa_Z > 0$)~\cite{Koehler2021E3L}!
-
-\begin{theorem}[Two-epoch handover and Z$\alpha$-decoupling Pareto dominance]\label{thm:pareto}
-Consider the two-epoch cumulative tumor log-kill functional $\mathcal{J}(s_1, s_2) = (\alpha_1 \phi_1 + \kappa_1) + (\beta_H \phi_1 + \alpha_2 \phi_2 + \kappa_2)$ across innate gate states $s_m \in \{(\phi_{\mathrm{clamp}}, \kappa_{\max}),\, (\phi_{\mathrm{open}}, 0),\, (\phi_{\mathrm{open}}, \kappa_{\max})\}$ with $\alpha_1, \beta_H, \alpha_2 > 0$, $0 < \phi_{\mathrm{clamp}} < \phi_{\mathrm{open}}$, and $\kappa_{\max} > 0$, where $\beta_H \phi_1$ reflects Epoch-2 Z-RNA/antigen template amplification by Epoch-1 viral burst. Then:
-\begin{enumerate}
-\item \emph{Staged handover beats simultaneous Day-0 dosing} whenever $(\alpha_1 + \beta_H)(\phi_{\mathrm{open}} - \phi_{\mathrm{clamp}}) > \kappa_{\max}$, and \emph{beats viral monotherapy} whenever $\kappa_{\max} > \alpha_2(\phi_{\mathrm{open}} - \phi_{\mathrm{clamp}})$ (near the sub-percolation floor where $\alpha_2$ is small).
-\item \emph{Structural Z$\alpha$ decoupling} $s_{\Delta Z\alpha} = (\phi_{\mathrm{open}}, \kappa_{\max})$ (\texttt{E3L-$\Delta$83N}) strictly dominates simultaneous Day-0 dosing, viral monotherapy, and two-stage temporal handover for \emph{all} positive parameter values.
+has strictly positive initial viral growth ($\dot{V}(0) > 0$) when $\phi(0) = \phi_{\mathrm{open}}$ and \emph{nonpositive} initial growth ($\dot{V}(0) \le 0$) when $\phi(0) = \phi_{\mathrm{clamp}}$, with $\dot{V}(0) = 0$ at the upper endpoint $x(0) = \gamma/(b\,\phi_{\mathrm{clamp}}\,\beta)$ and \emph{strict} initial decay ($\dot{V}(0) < 0$) on the open interior $x(0) < \gamma/(b\,\phi_{\mathrm{clamp}}\,\beta)$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Direct evaluation gives $\mathcal{J}_{\mathrm{staged}} - \mathcal{J}_{\mathrm{sim}} = (\alpha_1 + \beta_H)(\phi_{\mathrm{open}} - \phi_{\mathrm{clamp}}) - \kappa_{\max}$ and $\mathcal{J}_{\mathrm{staged}} - \mathcal{J}_{\mathrm{virus}} = \kappa_{\max} - \alpha_2(\phi_{\mathrm{open}} - \phi_{\mathrm{clamp}})$, proving~(1). For $s_{\Delta Z\alpha}$, $\phi_1 = \phi_2 = \phi_{\mathrm{open}}$ and $\kappa_1 = \kappa_2 = \kappa_{\max}$ achieve the componentwise maximum of every positive term in $\mathcal{J}$, yielding strict inequality over all three alternatives.
+From Eq.~\eqref{eq:v} with $V(t) > 0$, $\dot{V}(t)/V(t) = b\,\phi(t)\,\beta\,\bigl(x(t) - x_{\mathrm{thresh}}(\phi(t), t)\bigr)$, which yields~(1) since $b\,\phi(t)\,\beta > 0$. Taking the ratio of Eq.~\eqref{eq:xthresh} at $\phi_{\mathrm{clamp}}$ and $\phi_{\mathrm{open}}$ cancels $(\gamma + \alpha_{\mathrm{Ab}}(t))/(b\beta) > 0$ and gives $\phi_{\mathrm{open}}/\phi_{\mathrm{clamp}} > 1$, proving~(2). Setting $t = 0$ and $\alpha_{\mathrm{Ab}}(0) = 0$ in~(1) yields~(3).
 \end{proof}
 
-\section{Pan-Cancer Dynamical Evaluation Across MSS-CRC, PDAC, and GBM}\label{sec:pancancer}
+\emph{Scope remark on Theorem~\ref{thm:threshold}.} Theorem~\ref{thm:threshold} is conditional on the parameter shift $\phi_{\mathrm{open}} \to \phi_{\mathrm{clamp}}$; it does not prove biologically that a drug causes a given $\phi_{\mathrm{clamp}}$. Moreover, $\dot{V}(0) < 0$ is an \emph{instantaneous} local condition at $t = 0$: if tumor growth subsequently pushes $x(t)$ above $x_{\mathrm{thresh}}(\phi(t), t)$, $\dot{V}(t)$ can later change sign (as demonstrated numerically by Preset~C in Section~\ref{sec:sim}).
 
-Integrating Eqs.~\eqref{eq:x_hand}--\eqref{eq:v_hand} from a clinical metastatic lesion of $x(0) = 2.5\times 10^7$ cells---lying squarely inside the Theorem~\ref{thm:pkr} premature-abort band $3.85\times 10^6 < 2.5\times 10^7 < 3.21\times 10^7$---confirms sharp regimen separation across all three tumor presets (Table~\ref{tab:handover} and Figure~\ref{fig:curves}):
+\begin{theorem}[Single-bolus subthreshold exposure bound and conditional tumor persistence]\label{thm:subthreshold}
+Fix constant viral parameters $b, \phi, \beta, \gamma > 0$ on an interval $[t_1, T]$ ($t_1 < T \le \infty$) with single bolus $V(t_1) > 0$ and no subsequent viral injections on $(t_1, T]$. Assume $\alpha_{\mathrm{Ab}}(t) \ge 0$ and suppose the trajectory satisfies the \emph{uniform subthreshold hypothesis}
+\begin{equation}\label{eq:unif_sub}
+0 < x(t) \le x_{\max} < \frac{\gamma}{b\,\phi\,\beta} \qquad \text{for all } t \in [t_1, T],
+\end{equation}
+so that the subthreshold decay margin $\delta := \gamma - b\,\phi\,\beta\,x_{\max} > 0$ is strictly positive. Then:
+\begin{enumerate}
+\item \emph{Exponential viral decay and cumulative lytic-exposure ceiling:} For all $t \in [t_1, T]$, $\dot{V}(t) \le -\delta\,V(t)$, $V(t) \le V(t_1)e^{-\delta(t - t_1)}$, and
+\begin{equation}\label{eq:exposure_bound}
+\int_{t_1}^{T} \beta\,V(t)\,\mathrm{d}t \le \frac{\beta\,V(t_1)}{\delta}\Bigl(1 - e^{-\delta(T - t_1)}\Bigr) \le \frac{\beta\,V(t_1)}{\delta}.
+\end{equation}
+\item \emph{Conditional positive lower bound on $x(T)$:} Suppose in addition that $T < \infty$ (or $T = \infty$ in the limit) and that throughout $[t_1, T]$ the nonviral per-capita loss rate does not exceed the minimum logistic per-capita growth rate on $(0, x_{\max}]$:
+\begin{equation}\label{eq:nonviral_hyp}
+r\left(1 - \frac{x_{\max}}{K}\right) - \kappa_Z(t, V(t)) - \eta_T H(t)\,\Pi_{\mathrm{PD1}}(t)\,T_c(t) \ge 0 \qquad \text{for all } t \in [t_1, T].
+\end{equation}
+Then $x(t)$ is bounded below uniformly by a strictly positive constant:
+\begin{equation}\label{eq:persistence}
+x(T) \ge x(t_1)\exp\!\left(-\int_{t_1}^{T} \beta\,V(t)\,\mathrm{d}t\right) \ge x(t_1)\exp\!\left(-\frac{\beta\,V(t_1)}{\delta}\right) > 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), $\alpha_{\mathrm{Ab}}(t) \ge 0$ and $x(t) \le x_{\max}$ in Eq.~\eqref{eq:v} give $\dot{V}(t) \le (b\phi\beta x_{\max} - \gamma)V(t) = -\delta V(t)$. By Gr\"onwall's inequality, $V(t) \le V(t_1)e^{-\delta(t - t_1)}$; integrating $\beta V(t)$ over $[t_1, T]$ yields Eq.~\eqref{eq:exposure_bound}. For~(2), since $0 < x(t) \le x_{\max}$ and $M > 0$, we have $1 - x(t)/K \ge 1 - x_{\max}/K$ and $(1 + x(t)/M)^{-1} \le 1$. Substituting both inequalities and hypothesis~\eqref{eq:nonviral_hyp} into Eq.~\eqref{eq:x} gives
+\[
+\frac{\dot{x}(t)}{x(t)} = r\left(1 - \frac{x(t)}{K}\right) - \beta V(t) - \kappa_Z(t, V(t)) - \frac{\eta_T H(t)\,\Pi_{\mathrm{PD1}}(t)\,T_c(t)}{1 + x(t)/M} \ge -\beta V(t).
+\]
+Integrating $\dot{x}/x \ge -\beta V$ over $[t_1, T]$ and applying Eq.~\eqref{eq:exposure_bound} establishes Eq.~\eqref{eq:persistence}.
+\end{proof}
+
+\emph{Scope remarks on Theorem~\ref{thm:subthreshold}.} First, Eq.~\eqref{eq:unif_sub} requires $x(t) \le x_{\max}$ \emph{uniformly over the entire interval} $[t_1, T]$; crossing $x_{\mathrm{thresh}}$ once does not guarantee future confinement if tumor regrowth occurs. Second, Eq.~\eqref{eq:exposure_bound} applies to a single bolus with fixed $(b, \phi, \beta, \gamma)$. If a finite sequence of $m$ boluses $\Delta V_1, \dots, \Delta V_m$ with possibly distinct viral parameters $(b_j, \phi_j, \beta_j, \gamma_j)$ is administered while $x(t) \le x_{\max}$ and every bolus satisfies a common positive margin $\delta_j := \gamma_j - b_j\phi_j\beta_j x_{\max} \ge \delta_{\min} > 0$ and $\beta_j \le \beta_{\max}$, summing Eq.~\eqref{eq:exposure_bound} bounds cumulative lytic hazard by $(\beta_{\max}/\delta_{\min})\sum_{j=1}^m \Delta V_j$, which remains finite for any finite total injected dose but grows linearly with cumulative dose. Third, hypothesis~\eqref{eq:nonviral_hyp} is essential for~(2): if $x_{\max} > K$ or if effector killing $\eta_T H \Pi_{\mathrm{PD1}} T_c / (1 + x/M)$ exceeds $r(1 - x/K)$, $x(t)$ can decline without viral lysis.
+
+\section{Algebraic Comparisons of a Stipulated Two-Epoch Surrogate Score}\label{sec:score}
+
+To summarize the qualitative tension between early viral amplification and nonviral death in closed algebraic form, we define an abstract, time-free reduced surrogate functional over the four-element Boolean gate set $\mathcal{G} := \{0, 1\}^2$. Each element $s = (g_{\mathrm{open}}, g_{\mathrm{mim}}) \in \mathcal{G}$ assigns a formal capacity $\Phi(s) = \phi_{\mathrm{open}}$ if $g_{\mathrm{open}} = 1$ (else $\phi_{\mathrm{clamp}}$) and a formal nonviral score $\mathrm{K}(s) = \kappa_{\max}$ if $g_{\mathrm{mim}} = 1$ (else $0$). Write $s_{\mathrm{clamp}} := (0, 1)$, $s_{\mathrm{open}} := (1, 0)$, and $s_{\mathrm{joint}} := (1, 1)$. For weights $\alpha_1, \beta_H, \alpha_2$ and parameters $\phi_{\mathrm{clamp}}, \phi_{\mathrm{open}}, \kappa_{\max}$, define the postulated two-epoch additive score
+\begin{equation}\label{eq:score}
+\mathcal{J}(s_1, s_2) := \bigl(\alpha_1 \Phi(s_1) + \mathrm{K}(s_1)\bigr) + \bigl(\beta_H \Phi(s_1) + \alpha_2 \Phi(s_2) + \mathrm{K}(s_2)\bigr).
+\end{equation}
+
+\begin{theorem}[Conditional comparisons and finite-lattice maximum of $\mathcal{J}$]\label{thm:score}
+For the stipulated scalar functional $\mathcal{J} : \mathcal{G} \times \mathcal{G} \to \mathbb{R}$ in Eq.~\eqref{eq:score}:
+\begin{enumerate}
+\item \emph{Staged versus constant clamped-mimicry state:} $\mathcal{J}(s_{\mathrm{open}}, s_{\mathrm{clamp}}) > \mathcal{J}(s_{\mathrm{clamp}}, s_{\mathrm{clamp}})$ if and only if $(\alpha_1 + \beta_H)(\phi_{\mathrm{open}} - \phi_{\mathrm{clamp}}) > \kappa_{\max}$.
+\item \emph{Staged versus constant open-only state:} $\mathcal{J}(s_{\mathrm{open}}, s_{\mathrm{clamp}}) > \mathcal{J}(s_{\mathrm{open}}, s_{\mathrm{open}})$ if and only if $\kappa_{\max} > \alpha_2(\phi_{\mathrm{open}} - \phi_{\mathrm{clamp}})$.
+\item \emph{Componentwise maximization on $\mathcal{G} \times \mathcal{G}$:} Whenever $\alpha_1, \beta_H, \alpha_2 \ge 0$, $\phi_{\mathrm{clamp}} \le \phi_{\mathrm{open}}$, and $\kappa_{\max} \ge 0$, $\mathcal{J}(s_1, s_2) \le \mathcal{J}(s_{\mathrm{joint}}, s_{\mathrm{joint}})$ holds for all $16$ pairs $(s_1, s_2) \in \mathcal{G} \times \mathcal{G}$. If $\alpha_1, \beta_H, \alpha_2 > 0$, $\phi_{\mathrm{clamp}} < \phi_{\mathrm{open}}$, and $\kappa_{\max} > 0$, then $\mathcal{J}(s_{\mathrm{joint}}, s_{\mathrm{joint}})$ strictly exceeds $\mathcal{J}(s_{\mathrm{clamp}}, s_{\mathrm{clamp}})$, $\mathcal{J}(s_{\mathrm{open}}, s_{\mathrm{open}})$, and $\mathcal{J}(s_{\mathrm{open}}, s_{\mathrm{clamp}})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct subtraction gives $\mathcal{J}(s_{\mathrm{open}}, s_{\mathrm{clamp}}) - \mathcal{J}(s_{\mathrm{clamp}}, s_{\mathrm{clamp}}) = (\alpha_1 + \beta_H)(\phi_{\mathrm{open}} - \phi_{\mathrm{clamp}}) - \kappa_{\max}$ and $\mathcal{J}(s_{\mathrm{open}}, s_{\mathrm{clamp}}) - \mathcal{J}(s_{\mathrm{open}}, s_{\mathrm{open}}) = \kappa_{\max} - \alpha_2(\phi_{\mathrm{open}} - \phi_{\mathrm{clamp}})$, proving~(1) and~(2). Because $s_{\mathrm{joint}} = (1, 1)$ belongs to $\mathcal{G}$ by definition and simultaneously maximizes $\Phi(s) \in \{\phi_{\mathrm{clamp}}, \phi_{\mathrm{open}}\}$ and $\mathrm{K}(s) \in \{0, \kappa_{\max}\}$, monotonicity in each nonnegative coefficient yields~(3).
+\end{proof}
+
+\emph{Scope remarks on Theorem~\ref{thm:score}.} Equation~\eqref{eq:score} contains no continuous time variable $t$ or pulse delay $\tau$, is not derived by integrating Eqs.~\eqref{eq:x}--\eqref{eq:ab}, and is a single scalar objective rather than a multiobjective Pareto frontier. In particular, part~(3) reflects the absence of a trade-off constraint when $(1, 1)$ is included in $\mathcal{G}$ by stipulation. While vaccinia E3 Z$\alpha$ deletion/mutation motivates asking whether A-form dsRNA shielding and Z-RNA exposure can be separated~\cite{Koehler2021E3L}, Theorem~\ref{thm:score} neither proves that an altered E3L construct realizes $s_{\mathrm{joint}}$ without replication loss nor establishes therapeutic optimality in vivo.
+
+\section{Illustrative RK4 Scenarios Across Hypothetical Parameter Presets}\label{sec:sim}
+
+To illustrate the exact continuous system~\eqref{eq:gates}--\eqref{eq:ab} without hidden state modifications, \code{anc/verify\us and\us plot\us handover.py} integrates $(x, V, T_c, A_b)$ via classical fourth-order Runge--Kutta (RK4) with exact knot alignment at all switching instants $\{t_0, 0, \tau, \tau + W, t_{\mathrm{PD1}}, t_{\mathrm{Ab}}, T\}$ ($T = 45$~d, $\Delta t_{\max} = 0.005$~d, refined against $\Delta t_{\max} = 0.0025$~d). Shared illustrative parameters are $x_0 = 2.5\times 10^7$~cells, $K = 5.0\times 10^8$~cells, $V_0 = 1.2\times 10^6$~virions, $T_{c,0} = 0.04$, $A_b(t_0) = 0$, $b = 65$, $\phi_{\mathrm{open}} = 1.0$, $\gamma = 1.1\text{ d}^{-1}$, fixed mimicry pulse duration $W = 14.0$~d, $\kappa_{\mathrm{Ab}} = 10.0\text{ d}^{-1}$, $k_{\mathrm{Ab}} = 0.55\text{ d}^{-1}$, $A_{\max} = 3.2$, $t_{\mathrm{Ab}} = 7.5$~d, $t_{\mathrm{PD1}} = 6.5$~d, $\Pi_{\max} = 2.6$, $H_0 = 0.18$, $V_Z = 8.0\times 10^7$~virions, $\eta_T = 0.095\text{ d}^{-1}$, $M = 1.2\times 10^8$~cells, $\sigma_T = 0.26\text{ d}^{-1}$, $S_V = 2.5\times 10^7$~cells, $S_Z = 1.2\times 10^7$~cells, $T_{\mathrm{sat}} = 15.0$, and $\delta_T = 0.035\text{ d}^{-1}$. Three hand-selected hypothetical parameter presets---motivated qualitatively by differences in translational clamping and growth rates, not calibrated or fitted to clinical cohorts---are evaluated:
 \begin{itemize}
-\item \textbf{MSS-CRC:} Simultaneous Day-0 ADAR1/DNMTi collapses peak viral titer \textbf{254-fold} ($1.21\times 10^9 \to 4.76\times 10^6$), leaving $4.33\times 10^6$ cells; virus-only therapy stalls below $x_{\mathrm{crit}}$ and regrows to $2.05\times 10^7$ cells. Delaying HERV/ZBP1 onset to $+84$~h restores the full $1.21\times 10^9$ burst and achieves $6.92$-$\log_{10}$ reduction ($3$ residual cells), while \texttt{E3L-$\Delta$83N} achieves complete extinction ($0$ cells).
-\item \textbf{KRAS-mutant PDAC:} Constitutive KRAS signaling partially relieves basal PKR phosphorylation ($\phi_{\mathrm{clamp}} = 0.20$ vs.\ $0.12$), yet intense pancreatic ADAR1-p150 addiction causes virus-only therapy to fail completely ($3.48\times 10^7$ cells) and Day-0 co-administration to suffer a 19-fold titer drop ($2.75\times 10^5$ residual cells), whereas $+84$~h handover ($2$ cells) and \texttt{E3L-$\Delta$83N} ($0$ cells) drive $>7.1$-$\log_{10}$ collapse.
-\item \textbf{Malignant GBM:} Sweep of mimicry onset from $-48$~h (epigenetic pre-treatment, which hyper-induces interferons and aborts replication) to $+192$~h (too late, after Day-8 antibody clearance) reveals a universal bell-shaped therapeutic window peaking at \textbf{$+72$ to $+96$ hours post-viral infusion} across all three malignancies (Figure~\ref{fig:curves}b).
+\item \textbf{Preset~A} ($r = 0.18\text{ d}^{-1}$, $\beta = 4.4\times 10^{-9}\text{ cell}^{-1}\text{d}^{-1}$, $\phi_{\mathrm{clamp}} = 0.12$, $H_{\mathrm{mim}} = 3.8$, $\kappa_{Z,0} = 0.025\text{ d}^{-1}$, $\kappa_{Z,V} = 0.65\text{ d}^{-1}$): $x_{\mathrm{thresh}}(\phi_{\mathrm{open}}, 0) = 3.85\times 10^6$~cells and $x_{\mathrm{thresh}}(\phi_{\mathrm{clamp}}, 0) = 3.21\times 10^7$~cells ($8.33\times$ inflation). Here $x_0 = 2.50\times 10^7$ lies strictly inside the open abort band ($\dot{V}(0)/V(0) = +6.050\text{ d}^{-1}$ open vs.\ $-0.242\text{ d}^{-1}$ clamped).
+\item \textbf{Preset~B} ($r = 0.17\text{ d}^{-1}$, $\beta = 3.8\times 10^{-9}\text{ cell}^{-1}\text{d}^{-1}$, $\phi_{\mathrm{clamp}} = 0.20$, $H_{\mathrm{mim}} = 3.4$, $\kappa_{Z,0} = 0.025\text{ d}^{-1}$, $\kappa_{Z,V} = 0.65\text{ d}^{-1}$): $x_{\mathrm{thresh}}(\phi_{\mathrm{open}}, 0) = 4.45\times 10^6$~cells and $x_{\mathrm{thresh}}(\phi_{\mathrm{clamp}}, 0) = 2.23\times 10^7$~cells ($5.00\times$ inflation). Unlike Presets~A and~C, $x_0 = 2.50\times 10^7$ lies \emph{above} $x_{\mathrm{thresh}}(\phi_{\mathrm{clamp}}, 0)$ ($\dot{V}(0)/V(0) = +0.135\text{ d}^{-1} > 0$), producing attenuated supercritical growth rather than immediate initial viral decay.
+\item \textbf{Preset~C} ($r = 0.15\text{ d}^{-1}$, $\beta = 4.8\times 10^{-9}\text{ cell}^{-1}\text{d}^{-1}$, $\phi_{\mathrm{clamp}} = 0.14$, $H_{\mathrm{mim}} = 3.3$, $\kappa_{Z,0} = 0.024\text{ d}^{-1}$, $\kappa_{Z,V} = 0.60\text{ d}^{-1}$): $x_{\mathrm{thresh}}(\phi_{\mathrm{open}}, 0) = 3.53\times 10^6$~cells and $x_{\mathrm{thresh}}(\phi_{\mathrm{clamp}}, 0) = 2.52\times 10^7$~cells ($7.14\times$ inflation). At $t = 0$, $x_0 = 2.50\times 10^7$ lies just inside the strict abort band ($\dot{V}(0)/V(0) = -0.008\text{ d}^{-1} < 0$), illustrating how net tumor growth across $2.52\times 10^7$ subsequently permits a muted delayed viral peak ($3.56\times 10^6$~virions at $+162.4$~h, vs.\ $1.15\times 10^9$ unclamped).
 \end{itemize}
+
+\textbf{Controlled fixed-duration timing sweep and disclosure of v1 revision fixes.} For every pulse onset $\tau \in [-48\text{ h}, +192\text{ h}]$ ($6$-hour grid, $41$ points per preset stored in full in \code{anc/certificate\us handover.json}), the timed-pulse family sets $u_{\mathrm{clamp}}(t) = u_Z(t) = \mathbf{1}_{\tau \le t < \tau + W}$ with identical pulse width $W = 14.0$~d and identical model equations (Table~\ref{tab:handover} and Figure~\ref{fig:curves}). Under step halving ($\Delta t_{\max} = 0.005$ vs.\ $0.0025$~d), the unfloored relative error $|x_{\Delta t}(45) - x_{\Delta t/2}(45)| / x_{\Delta t/2}(45)$ is at most $4.18\times 10^{-8}$ across all $123$ sweep integrations and all $18$ table runs, while the peak-titer relative error $|V_{\mathrm{peak},\Delta t} - V_{\mathrm{peak},\Delta t/2}| / V_{\mathrm{peak},\Delta t/2}$ is at most $1.06\times 10^{-5}$. In these eclipse-free mass-action presets, unclamped viral load peaks at $+31.1$ to $+38.6$~h, so the $6$-hour grid maximum of $\log_{10}(x_0 / x(45))$ occurs at $\tau = +24$~h ($1.87$--$2.16$ $\log_{10}$ reduction), declining for earlier onset (where $\phi_{\mathrm{clamp}}$ suppresses $V(t) \ll V_Z$) and for late onset ($\tau \ge +84$~h, after $V(t)$ has already passed its peak). All Day-45 abundances remain strictly positive ($1.06\times 10^3$ to $8.60\times 10^7$ cells).
+
+\emph{Comparison with version~1.} Version~1 of this manuscript displayed a two-equation summary while running an Euler script that (i) zeroed $x$ whenever $x < 0.5$, (ii) applied different response multipliers across regimen branches, (iii) replaced negative-delay integration with a post-hoc algebraic penalty, (iv) updated state variables before recording $t = 0$, (v) tested step refinement using a floored $\max(10, x)$ metric, and (vi) incorrectly asserted a common initial abort band across all three presets. All six discrepancies have been removed in \code{anc/verify\_and\_plot\_handover.py}, and v1's claims of complete tumor extinction and a universal $+72$--$96$~h biological timing window are withdrawn.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_handover_timing_curves.pdf}
-\caption{\textbf{(a)} Forty-five-day MSS-CRC lesion trajectories ($x(0) = 2.5\times 10^7$ cells, \code{anc/verify\_and\_plot\_handover.py}) comparing viral monotherapy (stalls below $x_{\mathrm{crit}} = 3.85\times 10^6$ cells, dashed horizontal line), Day-0 simultaneous ADAR1i/DNMTi (254-fold PKR titer abort), $+84$~h staged HERV/ZBP1 handover, and Z$\alpha$-decoupled \texttt{E3L-$\Delta$83N}. \textbf{(b)} Day-45 $\log_{10}$ tumor cell kill as a function of epigenetic HERV / ADAR1--ZBP1 onset delay $\Delta t \in [-48\text{ h}, +192\text{ h}]$ relative to viral infusion across MSS-CRC, PDAC, and GBM.}
+\caption{\textbf{(a)} Forty-five-day RK4 trajectories of model tumor cell abundance $x(t)$ for Preset~A ($x(0) = 2.5\times 10^7$ cells; dashed line marks $x_{\mathrm{thresh}}(\phi_{\mathrm{open}}, 0) = 3.85\times 10^6$ cells) comparing virus-only ($u_{\mathrm{clamp}} = u_Z \equiv 0$), simultaneous $0$~h pulse ($\tau = 0$~h, $W = 14$~d), staged $+24$~h pulse ($\tau = +24$~h, $W = 14$~d), and hypothetical decoupled-gate pulse ($u_{\mathrm{clamp}} \equiv 0$, $u_Z = \mathbf{1}_{0 \le t < W}$). All trajectories remain strictly positive. \textbf{(b)} Controlled fixed-duration ($W = 14$~d) pulse onset sweep $\tau \in [-48\text{ h}, +192\text{ h}]$ ($6$~h grid) integrated dynamically from $t_0 = \min(0, \tau)$ for Presets~A, B, and~C.}
 \label{fig:curves}
 \end{figure}
 
 \begin{table}[ht]
 \centering
-\caption{Pan-cancer peak viral titers and Day-45 residual tumor burden ($x(0) = 2.5\times 10^7$ cells) from \code{anc/verify\_and\_plot\_handover.py}.}
+\caption{Illustrative RK4 scenario outputs ($x_0 = 2.50\times 10^7$ cells, $W = 14.0$~d pulse, $\Delta t_{\max} = 0.005$~d, unfloored step-halving relative error $\le 4.18\times 10^{-8}$) recorded in \code{anc/certificate\_handover.json}. Values represent deterministic continuum trajectories under hypothetical parameters, not experimental measurements.}
 \label{tab:handover}
 \smallskip
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llrrcl@{}}
+\begin{tabular}{@{}llrrrc@{}}
 \toprule
-Cancer Model & Scheduling Regimen & Peak Viral Titer & Day-45 Cells & $\log_{10}$ Kill & Governing Mechanism \\
+Hypothetical Preset & Simulated Regimen & Peak $V(t)$ (virions) & Peak $V$ Time (h) & Day-45 $x(45)$ (cells) & $\log_{10}(x_0 / x(45))$ \\
 \midrule
-MSS-CRC & Virus only (no mimicry) & $1.21\times 10^9$ & $2.05\times 10^7$ & $0.09$ & Theorem~\ref{thm:sub} sub-$x_{\mathrm{crit}}$ stall \\
- & Simultaneous Day-0 mimicry & $4.76\times 10^6$ & $4.33\times 10^6$ & $0.76$ & Theorem~\ref{thm:pkr} PKR clamp ($254\times$ drop) \\
- & \textbf{Staged $+84$~h handover} & $1.21\times 10^9$ & \textbf{3} & \textbf{6.92} & Super-percolation + ZBP1/HERV \\
- & \textbf{\texttt{E3L-$\Delta$83N} Z$\alpha$-decoupled} & $6.62\times 10^8$ & \textbf{0} & \textbf{7.40} & Theorem~\ref{thm:pareto} Pareto optimum \\
+Preset A & Virus only ($u_{\mathrm{clamp}}=0,\; u_Z=0$) & $1.18\times 10^9$ & $33.4$ & $2.78\times 10^7$ & $-0.05$ \\
+($\phi_{\mathrm{clamp}}=0.12$, & Pre-treatment pulse ($\tau = -48$~h) & $1.74\times 10^6$ & $125.2$ & $8.60\times 10^7$ & $-0.54$ \\
+$x_0 \in$ open abort band) & Simultaneous pulse ($\tau = 0$~h) & $1.20\times 10^6$ & $0.0$ & $5.10\times 10^7$ & $-0.31$ \\
+ & Staged pulse ($\tau = +24$~h) & $5.65\times 10^8$ & $24.0$ & $1.73\times 10^5$ & $+2.16$ \\
+ & Late staged pulse ($\tau = +84$~h) & $1.18\times 10^9$ & $33.4$ & $5.08\times 10^6$ & $+0.69$ \\
+ & Hypothetical decoupled pulse ($u_{\mathrm{clamp}}=0,\; \tau=0$~h) & $6.60\times 10^8$ & $34.6$ & $1.06\times 10^3$ & $+4.37$ \\
 \midrule
-PDAC & Virus only (no mimicry) & $1.16\times 10^9$ & $3.48\times 10^7$ & $-0.14$ & High ADAR1 + sub-$x_{\mathrm{crit}}$ regrowth \\
- & Simultaneous Day-0 mimicry & $6.15\times 10^7$ & $2.75\times 10^5$ & $1.96$ & Partial KRAS relief, $19\times$ titer drop \\
- & \textbf{Staged $+84$~h handover} & $1.16\times 10^9$ & \textbf{2} & \textbf{7.10} & Peak viral + HERV Z-RNA handover \\
- & \textbf{\texttt{E3L-$\Delta$83N} Z$\alpha$-decoupled} & $5.51\times 10^8$ & \textbf{0} & \textbf{7.40} & Unclamped PKR + ZBP1 lysis \\
+Preset B & Virus only ($u_{\mathrm{clamp}}=0,\; u_Z=0$) & $1.13\times 10^9$ & $38.6$ & $4.34\times 10^7$ & $-0.24$ \\
+($\phi_{\mathrm{clamp}}=0.20$, & Pre-treatment pulse ($\tau = -48$~h) & $1.20\times 10^7$ & $124.9$ & $9.58\times 10^6$ & $+0.42$ \\
+$x_0 > x_{\mathrm{thresh}}(\phi_{\mathrm{clamp}},0)$) & Simultaneous pulse ($\tau = 0$~h) & $8.64\times 10^6$ & $156.8$ & $5.89\times 10^6$ & $+0.63$ \\
+ & Staged pulse ($\tau = +24$~h) & $2.60\times 10^8$ & $25.6$ & $2.51\times 10^5$ & $+2.00$ \\
+ & Late staged pulse ($\tau = +84$~h) & $1.13\times 10^9$ & $38.6$ & $7.71\times 10^6$ & $+0.51$ \\
+ & Hypothetical decoupled pulse ($u_{\mathrm{clamp}}=0,\; \tau=0$~h) & $5.75\times 10^8$ & $40.0$ & $7.57\times 10^3$ & $+3.52$ \\
 \midrule
-GBM & Virus only (no mimicry) & $1.18\times 10^9$ & $3.82\times 10^6$ & $0.82$ & Micrometastatic glioma floor \\
- & Simultaneous Day-0 mimicry & $1.74\times 10^7$ & $6.31\times 10^6$ & $0.60$ & $68\times$ viral burst suppression \\
- & \textbf{Staged $+84$~h handover} & $1.18\times 10^9$ & \textbf{2} & \textbf{7.10} & Sub-percolation ZBP1 clearance \\
- & \textbf{\texttt{E3L-$\Delta$83N} Z$\alpha$-decoupled} & $7.41\times 10^8$ & \textbf{0} & \textbf{7.40} & Single-vector decoupling \\
+Preset C & Virus only ($u_{\mathrm{clamp}}=0,\; u_Z=0$) & $1.15\times 10^9$ & $31.1$ & $5.35\times 10^6$ & $+0.67$ \\
+($\phi_{\mathrm{clamp}}=0.14$, & Pre-treatment pulse ($\tau = -48$~h) & $5.21\times 10^6$ & $141.6$ & $3.23\times 10^7$ & $-0.11$ \\
+$x_0 \in$ open abort band) & Simultaneous pulse ($\tau = 0$~h) & $3.56\times 10^6$ & $162.4$ & $2.37\times 10^7$ & $+0.02$ \\
+ & Staged pulse ($\tau = +24$~h) & $7.57\times 10^8$ & $24.0$ & $3.35\times 10^5$ & $+1.87$ \\
+ & Late staged pulse ($\tau = +84$~h) & $1.15\times 10^9$ & $31.1$ & $1.20\times 10^6$ & $+1.32$ \\
+ & Hypothetical decoupled pulse ($u_{\mathrm{clamp}}=0,\; \tau=0$~h) & $7.29\times 10^8$ & $32.0$ & $2.32\times 10^3$ & $+4.03$ \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\section{Machine-Checked Lean 4 Formalization and Limitations}\label{sec:lean}
+\section{Lean 4.35.0 Evidence Ledger, Verification Audit, and Limitations}\label{sec:lean}
 
-The algebraic threshold, telescoping sum, and two-epoch scheduling theorems are machine-checked in \code{anc/lean/} (\code{PercolationHandover}, Lean~4.35.0 core \texttt{Init} only, zero external packages)~\cite{Lean4}:
 {\raggedright
-\begin{itemize}
-\item \code{percolation\us amplification\us iff}, \code{pkr\us clamp\us inflates\us percolation\us floor}, \code{simultaneous\us mimicry\us aborts\us supercritical\us tumor}, and \code{witness\us pkr\us abort\us band}: verify exact cross-multiplied threshold inflation and the premature-abort band (Theorem~\ref{thm:pkr}).
-\item \code{sub\us percolation\us strict\us decay}, \code{sub\us percolation\us cumulative\us ceiling}, and \code{sub\us percolation\us impulse\us bounded\us by\us bolus}: verify strict negative sub-percolation growth and the exact $N$-step telescoping inequality $\delta \sum_{k=0}^N V_k + V_{N+1} \le V_0$ over arbitrary discrete horizons $N \in \mathbb{N}$ (Theorem~\ref{thm:sub}).
-\item \code{staged\us handover\us strictly\us dominates\us simultaneous}, \code{staged\us handover\us strictly\us dominates\us virus\us only}, and \code{zalpha\us decoupling\us pareto\us optimal}: verify strict dominance of temporal handover and global Pareto optimality of Z$\alpha$ decoupling (Theorem~\ref{thm:pareto}).
-\end{itemize}
+All $15$ discrete and integer-scaled propositions in \code{anc/lean/PercolationHandover/Basic.lean} (package \code{PercolationHandover}, Lean~4.35.0 core \texttt{Init} only, zero external dependencies)~\cite{Lean4} compile via \code{lake build} and pass \code{lake env lean AxiomAudit.lean} (\code{anc/lean/AxiomAudit-output.txt}) using zero custom axioms: $1$ theorem (\code{preset\us initial\us rates\us exact}) depends on no axioms, $6$ depend only on \texttt{[propext, Quot.sound]}, and $8$ depend only on \texttt{[propext, Classical.choice, Quot.sound]}. Crucially, the v1 integer contraction $V_{k+1} + \delta V_k \le V_k$ (which collapsed positive integer sequences in one step for $\delta \ge 1$) is replaced by the time-step-scaled recurrence $D V_{k+1} + \delta V_k \le D V_k$ with $0 < \delta \le D$ (\code{subthreshold\us scaled\us telescoping\us ceiling} and \code{subthreshold\us scaled\us exposure\us bound}), corresponding over $\mathbb{Q}$ to $V_{k+1} \le (1 - \delta/D)V_k$ and verified non-degenerate across strictly positive multi-step trajectories by \code{witness\us gradual\us positive\us contraction} ($D = 10, \delta = 2$, $V = (1000, 800, 640, 512, \dots)$). Additional supporting declarations verify sign equivalences (\code{amplification\us rate\us pos\us iff}, \code{amplification\us rate\us nonpos\us iff}, \code{amplification\us rate\us neg\us iff}), strict interior abort-band decay (\code{abort\us band\us strict\us decay\us interior}), exact $10^6$-scaled initial preset rates (\code{preset\us initial\us rates\us exact}), subthreshold strict decay with $0 < \delta$ (\code{subthreshold\us strict\us decay}), and strict score dominance (\code{joint\us gate\us strictly\us exceeds\us alternatives}). Table~\ref{tab:ledger} delimits exactly what each structured claim verifies in Lean versus what remains outside formal verification.\par
 }
-\textbf{Axiom audit and limitations.} Running \code{lake env lean AxiomAudit.lean} confirms zero \texttt{sorry} tokens and zero added axioms across all ten declarations (1 declaration depends on no axioms at all, 7 only on \texttt{[propext, Quot.sound]}, and 2 on \texttt{[propext, Classical.choice, Quot.sound]}). Readers must trust the exact integer-scaled rate definitions (\code{viralNetRate}, \code{twoEpochKillScore}). Biologically, two important caveats apply: first, clinical selective small-molecule ADAR1 inhibitors remain in preclinical development, so near-term translation relies on pulse low-dose DNMTis (decitabine/5-azacytidine~\cite{Chiappinelli2015ERV,Roulois2015ERV}), Z-DNA/Z-RNA-stabilizing curaxins (CBL0137~\cite{Zhang2022ZBP1}), or late-viral-promoter shRNA payloads; second, \emph{ZBP1} or \emph{RIPK3} epigenetic silencing occurs in a subset of tumors, requiring baseline biopsy confirmation or DNMTi restoration during the $+72$--$96$~h handover window. These predictions are directly testable by measuring \texttt{pThr446-PKR}, \texttt{pSer51-eIF2$\alpha$}, viral plaque yield, \texttt{pMLKL}, and HLA-I-eluted HERV immunopeptidomics across $\Delta t \in \{-48, 0, +48, +84, +144\}$~h in patient-derived organoids.
+
+\begin{table}[ht]
+\centering
+\caption{Four-column evidence ledger mapping structured claims to literal Lean~4.35.0 propositions in \code{anc/lean/PercolationHandover/Basic.lean}, continuous/surrogate interpretation hypotheses, and unproved biological extrapolations.}
+\label{tab:ledger}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+Structured Claim \& Mathematical Proposition & Literal Lean~4.35.0 Declaration \& Checked Proposition (\texttt{Int} / \texttt{Nat}) & Modeling Hypotheses Needed for ODE / Score Interpretation & Conclusions Outside Verification (\textbf{Unproved}) \\
+\midrule
+\textbf{C1} (Theorem~\ref{thm:threshold}(2)): Cross-multiplied threshold inflation when $0 < \phi_{\mathrm{clamp}} < \phi_{\mathrm{open}}$. & \code{clamped\us capacity\us inflates\us threshold\us cross}: $0 < b, \beta, \phi_{\mathrm{clamp}}$, $\phi_{\mathrm{clamp}} < \phi_{\mathrm{open}}$, $0 < \gamma + \alpha_{\mathrm{Ab}} \implies (\gamma + \alpha_{\mathrm{Ab}})(b\phi_{\mathrm{clamp}}\beta) < (\gamma + \alpha_{\mathrm{Ab}})(b\phi_{\mathrm{open}}\beta)$. & Ordered-field division by $(b\phi_{\mathrm{open}}\beta)(b\phi_{\mathrm{clamp}}\beta) > 0$ in well-mixed mass-action Eq.~\eqref{eq:v}. & Does not prove any drug causes a specific $\phi_{\mathrm{clamp}}$ or spatial tumor percolation. \\
+\addlinespace[2.5pt]
+\textbf{C2} (Theorem~\ref{thm:threshold}(3)): Half-open abort band yields $\dot{V} > 0$ open and $\dot{V} \le 0$ clamped ($\dot{V} < 0$ in interior). & \code{abort\us band\us nonpositive\us at\us closed\us boundary}: $\gamma + \alpha_{\mathrm{Ab}} < b\phi_{\mathrm{open}}\beta x \land b\phi_{\mathrm{clamp}}\beta x \le \gamma + \alpha_{\mathrm{Ab}} \implies 0 < \mathrm{rate}_{\mathrm{open}} \land \mathrm{rate}_{\mathrm{clamp}} \le 0$. & Specialization to $t = 0$ requires $\alpha_{\mathrm{Ab}}(0) = 0$; local sign at $t = 0$ only. & Does not determine global peak titer if $x(t)$ later grows above $x_{\mathrm{thresh}}$, nor a common cross-cancer band. \\
+\addlinespace[2.5pt]
+\textbf{C3} (Theorem~\ref{thm:subthreshold}(1)): Scaled discrete subthreshold contraction bounds cumulative sum by $D V_0 / \delta$. & \code{subthreshold\us scaled\us exposure\us bound}: $0 < D$, $0 < \delta \le D$, $V_k \ge 0$, $\forall k,\, D V_{k+1} + \delta V_k \le D V_k \implies \forall N,\, \delta \sum_{k=0}^N V_k \le D V_0$. & Discrete step $\Delta t = 1/D$ assumes contraction sequence; continuous integral~\eqref{eq:exposure_bound} and persistence~\eqref{eq:persistence} proved analytically under~\eqref{eq:unif_sub}--\eqref{eq:nonviral_hyp}. & Does not formalize real ODE integration in Lean, prove multi-dose serotype failure for unbounded total dose, or prove clinical persistence. \\
+\addlinespace[2.5pt]
+\textbf{C4} (Theorem~\ref{thm:score}(1)): Staged surrogate score exceeds constant clamped-mimicry score iff amplification gain $> \kappa_{\max}$. & \code{staged\us score\us exceeds\us clamped\us iff}: $\mathcal{J}(s_{\mathrm{clamp}}, s_{\mathrm{clamp}}) < \mathcal{J}(s_{\mathrm{open}}, s_{\mathrm{clamp}}) \leftrightarrow \kappa_{\max} < (\alpha_1 + \beta_H)(\phi_{\mathrm{open}} - \phi_{\mathrm{clamp}})$. & Stipulated time-free two-epoch linear score~\eqref{eq:score} over Boolean pairs. & Does not derive $\mathcal{J}$ from ODE endpoints or establish a clinical $+24$~h or $+72$--$96$~h schedule. \\
+\addlinespace[2.5pt]
+\textbf{C5} (Theorem~\ref{thm:score}(2)): Staged surrogate score exceeds constant open-only score iff $\kappa_{\max} > \alpha_2(\phi_{\mathrm{open}} - \phi_{\mathrm{clamp}})$. & \code{staged\us score\us exceeds\us open\us only\us iff}: $\mathcal{J}(s_{\mathrm{open}}, s_{\mathrm{open}}) < \mathcal{J}(s_{\mathrm{open}}, s_{\mathrm{clamp}}) \leftrightarrow \alpha_2(\phi_{\mathrm{open}} - \phi_{\mathrm{clamp}}) < \kappa_{\max}$. & Same stipulated two-epoch additive score~\eqref{eq:score}; no time variable. & Does not prove viral monotherapy failure or clinical efficacy of staged DNMTi/ADAR1i. \\
+\addlinespace[2.5pt]
+\textbf{C6} (Theorem~\ref{thm:score}(3)): Top pair $(s_{\mathrm{joint}}, s_{\mathrm{joint}})$ maximizes $\mathcal{J}$ over all $(s_1, s_2) \in \mathcal{G}^2$. & \code{joint\us gate\us upper\us bounds\us all\us pairs}: $\alpha_1, \beta_H, \alpha_2, \kappa_{\max} \ge 0$, $\phi_{\mathrm{clamp}} \le \phi_{\mathrm{open}} \implies \forall s_1, s_2,\, \mathcal{J}(s_1, s_2) \le \mathcal{J}(s_{\mathrm{joint}}, s_{\mathrm{joint}})$. & $s_{\mathrm{joint}} = (1, 1)$ is included in $\mathcal{G}$ by definition with no inter-component penalty. & Does not prove \texttt{E3L-$\Delta$83N} realizes $(1, 1)$ in vivo, preserves translation, or achieves tumor cure. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Verification auditability and biological limitations.} Running \code{python3 anc/verify\us and\us plot\us handover.py} (default check mode) executes a strictly non-destructive verification: without overwriting any file, it recomputes all coordinate counts, direct-lookup distances, RK4 trajectories, and step-halving bounds in memory and verifies exact equality against committed \code{anc/certificate\us handover.json} and \code{anc/MANIFEST.sha256.txt} (complete 64-character SHA-256 digests and Lean~4.35.0 theorem signatures are listed in Appendix~\ref{app:audit}). Four distinct layers must remain separated: (1) deterministic Python software reproducibility, (2) local Lean~4.35.0 kernel proof checking of discrete propositions, (3) fidelity of a well-mixed ODE without spatial structure or intracellular eclipse phases~\cite{KomarovaWodarz2010,Wodarz2012Spatial}, and (4) unvalidated biological hypotheses (including preclinical status of selective ADAR1 inhibitors, heterogeneous \emph{ZBP1}/\emph{RIPK3}/IFN expression~\cite{Lipatova2021Cancers,Zhang2022ZBP1}, and untested replication/safety profiles of Z$\alpha$-modified viral constructs~\cite{Koehler2021E3L}).
+
+\appendix
+\section{Artifact SHA-256 Manifest and Complete Lean 4.35.0 Signatures}\label{app:audit}
+
+{\footnotesize
+\begin{verbatim}
+# anc/MANIFEST.sha256.txt (verified in read-only mode by anc/verify_and_plot_handover.py)
+151ca9341988a733a98236d0742923eb165bbc42b9e87483e4be85b46d6ab1e7  pdb_interface_coords_23.json
+3949ba7d474e0a3186107fc70057d606e59f707b383024fa6dcbe4dc20bdabbe  certificate_handover.json
+ae642fef9a7449329e60e9787d607c8ae67eafe99272e31b39df6d38c671e356  lean/PercolationHandover/Basic.lean
+68ff327578788b296a33c4ae73faffe92a169fa2dfaba4fdd642389bfc60b8bd  lean/AxiomAudit.lean
+ee1ebaa59df520b62db9f9a15f0b662742f39bd2df913f057e45936392950a94  lean/AxiomAudit-output.txt
+
+# Complete theorem signatures in namespace PercolationHandover (Lean 4.35.0, core Init only):
+theorem amplification_rate_pos_iff (b phi beta x gamma alphaAb : Int) :
+  0 < viralNetRate b phi beta x gamma alphaAb <-> gamma + alphaAb < b * phi * beta * x
+theorem amplification_rate_nonpos_iff (b phi beta x gamma alphaAb : Int) :
+  viralNetRate b phi beta x gamma alphaAb <= 0 <-> b * phi * beta * x <= gamma + alphaAb
+theorem amplification_rate_neg_iff (b phi beta x gamma alphaAb : Int) :
+  viralNetRate b phi beta x gamma alphaAb < 0 <-> b * phi * beta * x < gamma + alphaAb
+theorem clamped_capacity_inflates_threshold_cross (b phiClamp phiOpen beta gamma alphaAb : Int)
+  (hb : 0 < b) (hbeta : 0 < beta) (_hclamp_pos : 0 < phiClamp) (hphi : phiClamp < phiOpen)
+  (hclear : 0 < gamma + alphaAb) :
+  (gamma + alphaAb) * (b * phiClamp * beta) < (gamma + alphaAb) * (b * phiOpen * beta)
+theorem abort_band_nonpositive_at_closed_boundary (b phiClamp phiOpen beta x gamma alphaAb : Int)
+  (hopen : gamma + alphaAb < b * phiOpen * beta * x)
+  (hclamp : b * phiClamp * beta * x <= gamma + alphaAb) :
+  0 < viralNetRate b phiOpen beta x gamma alphaAb /\
+  viralNetRate b phiClamp beta x gamma alphaAb <= 0
+theorem abort_band_strict_decay_interior (b phiClamp phiOpen beta x gamma alphaAb : Int)
+  (hopen : gamma + alphaAb < b * phiOpen * beta * x)
+  (hclamp : b * phiClamp * beta * x < gamma + alphaAb) :
+  0 < viralNetRate b phiOpen beta x gamma alphaAb /\
+  viralNetRate b phiClamp beta x gamma alphaAb < 0
+theorem preset_initial_rates_exact :
+  viralNetRate 65 100 44 25 1100000 0 = 6050000 /\ viralNetRate 65 12 44 25 1100000 0 = -242000 /\
+  viralNetRate 65 100 38 25 1100000 0 = 5075000 /\ viralNetRate 65 20 38 25 1100000 0 = 135000 /\
+  viralNetRate 65 100 48 25 1100000 0 = 6700000 /\ viralNetRate 65 14 48 25 1100000 0 = -8000
+theorem subthreshold_strict_decay (b phi beta x gamma alphaAb delta : Int)
+  (hdelta : 0 < delta) (hab : 0 <= alphaAb) (hsub : b * phi * beta * x <= gamma - delta) :
+  viralNetRate b phi beta x gamma alphaAb <= -delta /\ viralNetRate b phi beta x gamma alphaAb < 0
+theorem subthreshold_scaled_telescoping_ceiling (V : Nat -> Int) (D delta : Int)
+  (_hD : 0 < D) (_hdelta : 0 < delta) (_hstep : delta <= D) (_hnonneg : forall k, 0 <= V k)
+  (hdecay : forall k, D * V (k + 1) + delta * V k <= D * V k) :
+  forall N : Nat, delta * viralSum V N + D * V (N + 1) <= D * V 0
+theorem subthreshold_scaled_exposure_bound (V : Nat -> Int) (D delta : Int)
+  (hD : 0 < D) (hdelta : 0 < delta) (hstep : delta <= D) (hnonneg : forall k, 0 <= V k)
+  (hdecay : forall k, D * V (k + 1) + delta * V k <= D * V k) :
+  forall N : Nat, delta * viralSum V N <= D * V 0
+theorem witness_gradual_positive_contraction :
+  0 < gradualDecaySeq 0 /\ 0 < gradualDecaySeq 1 /\ 0 < gradualDecaySeq 2 /\
+  0 < gradualDecaySeq 3 /\ (forall k, 0 <= gradualDecaySeq k) /\
+  (forall k, 10 * gradualDecaySeq (k + 1) + 2 * gradualDecaySeq k <= 10 * gradualDecaySeq k) /\
+  2 * viralSum gradualDecaySeq 3 <= 10 * gradualDecaySeq 0
+theorem staged_score_exceeds_clamped_iff (alpha1 betaH alpha2 phiOpen phiClamp kappaMax : Int) :
+  twoEpochScore alpha1 betaH alpha2 phiOpen phiClamp kappaMax clampedMimicry clampedMimicry <
+  twoEpochScore alpha1 betaH alpha2 phiOpen phiClamp kappaMax openNoMimicry clampedMimicry <->
+  kappaMax < (alpha1 + betaH) * (phiOpen - phiClamp)
+theorem staged_score_exceeds_open_only_iff (alpha1 betaH alpha2 phiOpen phiClamp kappaMax : Int) :
+  twoEpochScore alpha1 betaH alpha2 phiOpen phiClamp kappaMax openNoMimicry openNoMimicry <
+  twoEpochScore alpha1 betaH alpha2 phiOpen phiClamp kappaMax openNoMimicry clampedMimicry <->
+  alpha2 * (phiOpen - phiClamp) < kappaMax
+theorem joint_gate_upper_bounds_all_pairs (alpha1 betaH alpha2 phiOpen phiClamp kappaMax : Int)
+  (ha1 : 0 <= alpha1) (hbh : 0 <= betaH) (ha2 : 0 <= alpha2)
+  (hphi : phiClamp <= phiOpen) (hkap : 0 <= kappaMax) (s1 s2 : GatePair) :
+  twoEpochScore alpha1 betaH alpha2 phiOpen phiClamp kappaMax s1 s2 <=
+  twoEpochScore alpha1 betaH alpha2 phiOpen phiClamp kappaMax jointOpenMimicry jointOpenMimicry
+theorem joint_gate_strictly_exceeds_alternatives (alpha1 betaH alpha2 phiOpen phiClamp kappaMax : Int)
+  (ha1 : 0 < alpha1) (hbh : 0 < betaH) (ha2 : 0 < alpha2)
+  (hphi : phiClamp < phiOpen) (hkap : 0 < kappaMax) :
+  twoEpochScore alpha1 betaH alpha2 phiOpen phiClamp kappaMax clampedMimicry clampedMimicry <
+  twoEpochScore alpha1 betaH alpha2 phiOpen phiClamp kappaMax jointOpenMimicry jointOpenMimicry /\
+  twoEpochScore alpha1 betaH alpha2 phiOpen phiClamp kappaMax openNoMimicry openNoMimicry <
+  twoEpochScore alpha1 betaH alpha2 phiOpen phiClamp kappaMax jointOpenMimicry jointOpenMimicry /\
+  twoEpochScore alpha1 betaH alpha2 phiOpen phiClamp kappaMax openNoMimicry clampedMimicry <
+  twoEpochScore alpha1 betaH alpha2 phiOpen phiClamp kappaMax jointOpenMimicry jointOpenMimicry
+\end{verbatim}
+}
 
 \subsection*{Code and verification archive}
-The complete Lean~4.35.0 formalization, \texttt{\#print axioms} audit, RCSB PDB Model~1 coordinate slice, and deterministic Python percolation-handover ODE suite are archived at \href{https://doi.org/10.5281/zenodo.25180087}{doi:10.5281/\allowbreak zenodo.\allowbreak 25180087} and \url{https://github.com/tommac/percolation-mimicry-handover}.
+The Lean~4.35.0 package, recorded axiom report, coordinate slice, SHA-256 manifest, and read-only RK4 verification script for version~2 are archived at \href{https://doi.org/10.5281/zenodo.25183706}{doi:10.5281/\allowbreak zenodo.\allowbreak 25183706} (concept record \href{https://doi.org/10.5281/zenodo.25180086}{doi:10.5281/\allowbreak zenodo.\allowbreak 25180086}) and \url{https://github.com/tommac/percolation-mimicry-handover}.
 
 \begin{thebibliography}{99}
 
-\bibitem{Lipatova2021Cancers} A.~V. Lipatova, A.~V. Soboleva, V.~A. Gorshkov, M.~G. Bubnov, I.~A. Tarasova, E.~M. Kharybina, D.~V. Kochetkov, A.~O. Zheltukhin and P.~M. Chumakov, \emph{Multi-omics analysis of glioblastoma cells' sensitivity to oncolytic viruses}, Cancers \textbf{13}, 5268 (2021), \href{https://doi.org/10.3390/cancers13215268}{doi:10.3390/cancers13215268}.
+\bibitem{Perelson2002} A.~S. Perelson, \emph{Modelling viral and immune system dynamics}, Nat. Rev. Immunol. \textbf{2}, 28--36 (2002), \href{https://doi.org/10.1038/nri700}{doi:10.1038/nri700}.
 
-\bibitem{Voroshilova1989} M.~K. Voroshilova, \emph{Potential use of nonpathogenic enteroviruses for control of human disease}, Prog. Med. Virol. \textbf{36}, 191--202 (1989), \href{https://pubmed.ncbi.nlm.nih.gov/2555836/}{PMID:2555836}.
+\bibitem{KomarovaWodarz2010} N.~L. Komarova and D.~Wodarz, \emph{ODE models for oncolytic virus dynamics}, J. Theor. Biol. \textbf{263}, 530--543 (2010), \href{https://doi.org/10.1016/j.jtbi.2010.01.009}{doi:10.1016/j.jtbi.2010.01.009}.
 
-\bibitem{Matveeva2016Sendai} O.~V. Matveeva, V.~M. Senin, A.~V. Senina, G.~V. Kochneva, S.~V. Netesov and P.~M. Chumakov, \emph{Complete genome sequence of the oncolytic Sendai virus strain Moscow}, Genome Announc. \textbf{4}, e00818-16 (2016), \href{https://doi.org/10.1128/genomeA.00818-16}{doi:10.1128/genomeA.00818-16}.
+\bibitem{Wodarz2012Spatial} D.~Wodarz, A.~Hofacre, J.~W. Lau, Z.~Sun, H.~Fan and N.~L. Komarova, \emph{Complex spatial dynamics of oncolytic viruses in vitro: mathematical and experimental approaches}, PLoS Comput. Biol. \textbf{8}, e1002547 (2012), \href{https://doi.org/10.1371/journal.pcbi.1002547}{doi:10.1371/journal.pcbi.1002547}.
 
-\bibitem{Kochneva2016Lact} G.~Kochneva, G.~Sivolobova, A.~Tkacheva, A.~Grazhdantseva, O.~Troitskaya, A.~Nushtaeva, A.~Tkachenko, E.~Kuligina, V.~Richter and O.~Koval, \emph{Engineering of double recombinant vaccinia virus with enhanced oncolytic potential for solid tumor virotherapy}, Oncotarget \textbf{7}, 74171--74188 (2016), \href{https://doi.org/10.18632/oncotarget.12367}{doi:10.18632/oncotarget.12367}.
+\bibitem{Friedman2006} A.~Friedman, J.~P. Tian, G.~Fulci, E.~A. Chiocca and J.~Wang, \emph{Glioma virotherapy: effects of innate immune suppression and increased viral replication capacity}, Cancer Res. \textbf{66}, 2314--2319 (2006), \href{https://doi.org/10.1158/0008-5472.CAN-05-2661}{doi:10.1158/0008-5472.CAN-05-2661}.
+
+\bibitem{Lipatova2021Cancers} A.~V. Lipatova, A.~V. Soboleva, V.~A. Gorshkov, J.~A. Bubis, E.~M. Solovyeva, G.~S. Krasnov, D.~V. Kochetkov, P.~O. Vorobyev, I.~Y. Ilina, S.~A. Moshkovskii, F.~Kjeldsen, M.~V. Gorshkov, P.~M. Chumakov and I.~A. Tarasova, \emph{Multi-omics analysis of glioblastoma cells' sensitivity to oncolytic viruses}, Cancers \textbf{13}, 5268 (2021), \href{https://doi.org/10.3390/cancers13215268}{doi:10.3390/cancers13215268}.
 
 \bibitem{Todo2022G47} T.~Todo, H.~Ito, Y.~Ino, H.~Ohtsu, Y.~Ota, J.~Shibahara and M.~Tanaka, \emph{Intratumoral oncolytic herpes virus G47$\Delta$ for residual or recurrent glioblastoma: a phase 2 trial}, Nat. Med. \textbf{28}, 1630--1639 (2022), \href{https://doi.org/10.1038/s41591-022-01897-x}{doi:10.1038/s41591-022-01897-x}.
 
@@ -220,17 +365,19 @@ The complete Lean~4.35.0 formalization, \texttt{\#print axioms} audit, RCSB PDB 
 
 \bibitem{Chiappinelli2015ERV} K.~B. Chiappinelli, P.~L. Strissel, A.~Desrichard, H.~Li, C.~Henke, B.~Akman \emph{et al.}, \emph{Inhibiting DNA methylation causes an interferon response in cancer via dsRNA including endogenous retroviruses}, Cell \textbf{162}, 974--986 (2015), \href{https://doi.org/10.1016/j.cell.2015.07.011}{doi:10.1016/j.cell.2015.07.011}.
 
-\bibitem{Roulois2015ERV} D.~Roulois, H.~Loo~Yau, R.~Singhania, Y.~Wang, A.~Danesh, S.~Y. Shen \emph{et al.}, \emph{DNA-demethylating agents target colorectal cancer cells by inducing viral mimicry by endogenous transcripts}, Cell \textbf{162}, 961--973 (2015), \href{https://doi.org/10.1016/j.cell.2015.07.056}{doi:10.1016/j.cell.2015.07.056}.
+\bibitem{Roulois2015ERV} D.~Roulois, H.~Loo~Yau, R.~Singhania, Y.~Wang, A.~Danesh, S.~Y. Shen, H.~Han, G.~Liang, P.~A. Jones, T.~J. Pugh, C.~O'Brien and D.~D. De~Carvalho, \emph{DNA-demethylating agents target colorectal cancer cells by inducing viral mimicry by endogenous transcripts}, Cell \textbf{162}, 961--973 (2015), \href{https://doi.org/10.1016/j.cell.2015.07.056}{doi:10.1016/j.cell.2015.07.056}.
 
 \bibitem{Ishizuka2019ADAR1} J.~J. Ishizuka, R.~T. Manguso, C.~K. Cheruiyot, K.~Bi, A.~Panda, A.~Iracheta-Vellve \emph{et al.}, \emph{Loss of ADAR1 in tumours overcomes resistance to immune checkpoint blockade}, Nature \textbf{565}, 43--48 (2019), \href{https://doi.org/10.1038/s41586-018-0768-9}{doi:10.1038/s41586-018-0768-9}.
 
 \bibitem{Zhang2022ZBP1} T.~Zhang, C.~Yin, A.~Fedorov, L.~Qiao, H.~Bao, N.~Beknazarov \emph{et al.}, \emph{ADAR1 masks the cancer immunotherapeutic promise of ZBP1-driven necroptosis}, Nature \textbf{606}, 594--602 (2022), \href{https://doi.org/10.1038/s41586-022-04753-7}{doi:10.1038/s41586-022-04753-7}.
 
+\bibitem{Koehler2021E3L} H.~Koehler, S.~Cotsmire, T.~Zhang, S.~Balachandran, J.~W. Upton, J.~Langland, D.~Kalman, B.~L. Jacobs and E.~S. Mocarski, \emph{Vaccinia virus E3 prevents sensing of Z-RNA to block ZBP1-dependent necroptosis}, Cell Host Microbe \textbf{29}, 1266--1276 (2021), \href{https://doi.org/10.1016/j.chom.2021.05.009}{doi:10.1016/j.chom.2021.05.009}.
+
 \bibitem{Dar2005PKR} A.~C. Dar, T.~E. Dever and F.~Sicheri, \emph{Higher-order substrate recognition of eIF2$\alpha$ by the RNA-dependent protein kinase PKR}, Cell \textbf{122}, 887--900 (2005), \href{https://doi.org/10.1016/j.cell.2005.06.044}{doi:10.1016/j.cell.2005.06.044}.
 
 \bibitem{Oldham2016TAP} M.~L. Oldham, R.~K. Hite, A.~M. Steffen, E.~Damko, Z.~Li, T.~Walz and J.~Chen, \emph{A mechanism of viral immune evasion revealed by cryo-EM analysis of the TAP transporter}, Nature \textbf{529}, 537--540 (2016), \href{https://doi.org/10.1038/nature16506}{doi:10.1038/nature16506}.
 
-\bibitem{Koehler2021E3L} H.~Koehler, S.~Cotsmire, T.~Zhang, S.~Balachandran, J.~W. Upton, J.~Langland, D.~Kalman, B.~L. Jacobs and E.~S. Mocarski, \emph{Vaccinia virus E3 prevents sensing of Z-RNA to block ZBP1-dependent necroptosis}, Cell Host Microbe \textbf{29}, 1266--1276 (2021), \href{https://doi.org/10.1016/j.chom.2021.05.009}{doi:10.1016/j.chom.2021.05.009}.
+\bibitem{Oldham2016eLife} M.~L. Oldham, N.~Grigorieff and J.~Chen, \emph{Structure of the transporter associated with antigen processing trapped by herpes simplex virus}, eLife \textbf{5}, e21829 (2016), \href{https://doi.org/10.7554/eLife.21829}{doi:10.7554/eLife.21829}.
 
 \bibitem{Lean4} L.~de~Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci., vol.~12699, Springer, pp.~625--635 (2021), \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
 

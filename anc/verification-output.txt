@@ -1,73 +1,141 @@
 $ python3 anc/verify_and_plot_handover.py
-Verified 2A19 & 5U1D heavy-atom interface counts, bond distances, and ODE convergence:
-  interface_counts: {"2A19_TPO446_PKR": {"res_pairs_4A": 6, "atom_hbonds_3p5A": 5, "salt_bridge_res_pairs_4A": 3}, "2A19_eIF2a_PKR": {"res_pairs_4A": 27, "atom_hbonds_3p5A": 10, "salt_bridge_res_pairs_4A": 2}, "5U1D_ICP47_TAP1": {"res_pairs_4A": 9, "atom_hbonds_3p5A": 5, "salt_bridge_res_pairs_4A": 0}, "5U1D_ICP47_TAP2": {"res_pairs_4A": 51, "atom_hbonds_3p5A": 19, "salt_bridge_res_pairs_4A": 4}}
-  fig1_pkr_tap_gates.pdf: 7780 bytes
-  fig2_handover_timing_curves.pdf: 13003 bytes
-{
-  "MSS-CRC": {
+Read-only verification PASSED (zero files overwritten in check mode):
+  certificate_handover.json sha256: 3949ba7d474e0a3186107fc70057d606e59f707b383024fa6dcbe4dc20bdabbe
+  Basic.lean sha256               : ae642fef9a7449329e60e9787d607c8ae67eafe99272e31b39df6d38c671e356
+  interface_proximity_counts      : {"2A19_TPO446_intramolecular_4p0A": {"res_pairs_within_cutoff": 6, "no_heavy_atom_pairs_3p5A": 5, "ion_pair_res_candidates_within_cutoff": 3}, "2A19_eIF2a_chainA_vs_PKR_chainB_whole_4p0A": {"res_pairs_within_cutoff": 27, "no_heavy_atom_pairs_3p5A": 10, "ion_pair_res_candidates_within_cutoff": 2}, "2A19_eIF2a_chainA_vs_PKR_chainB_whole_4p2A": {"res_pairs_within_cutoff": 32, "no_heavy_atom_pairs_3p5A": 10, "ion_pair_res_candidates_within_cutoff": 2}, "2A19_eIF2a_chainA_vs_PKR_helix_alphaG_486_498_4p0A": {"res_pairs_within_cutoff": 22, "no_heavy_atom_pairs_3p5A": 7, "ion_pair_res_candidates_within_cutoff": 2}, "5U1D_ICP47_chainX_vs_TAP1_chainA_4p0A": {"res_pairs_within_cutoff": 9, "no_heavy_atom_pairs_3p5A": 5, "ion_pair_res_candidates_within_cutoff": 0}, "5U1D_ICP47_chainX_vs_TAP2_chainB_4p0A": {"res_pairs_within_cutoff": 51, "no_heavy_atom_pairs_3p5A": 19, "ion_pair_res_candidates_within_cutoff": 4}}
+  preset_amplification_thresholds : {"Preset_A": {"x_thresh_open_cells": 3846153.8, "x_thresh_clamp_cells": 32051282.1, "threshold_inflation_ratio": 8.3333, "initial_per_virion_rate_open_per_day": 6.05, "initial_per_virion_rate_clamp_per_day": -0.242, "x0_inside_strict_abort_band": true}, "Preset_B": {"x_thresh_open_cells": 4453441.3, "x_thresh_clamp_cells": 22267206.5, "threshold_inflation_ratio": 5.0, "initial_per_virion_rate_open_per_day": 5.075, "initial_per_virion_rate_clamp_per_day": 0.135, "x0_inside_strict_abort_band": false}, "Preset_C": {"x_thresh_open_cells": 3525641.0, "x_thresh_clamp_cells": 25183150.2, "threshold_inflation_ratio": 7.1429, "initial_per_virion_rate_open_per_day": 6.7, "initial_per_virion_rate_clamp_per_day": -0.008, "x0_inside_strict_abort_band": true}}
+  numerical_method_audit          : {"integrator": "knot-aligned classical 4th-order Runge-Kutta (RK4)", "artificial_extinction_cutoff": null, "strict_positivity_verified": true, "dt_standard_days": 0.005, "dt_refinement_days": 0.0025, "max_rel_err_day45_x_regimens": 4.177e-08, "max_rel_err_peak_v_regimens": 1.062e-05, "max_rel_err_day45_x_full_sweep": 4.177e-08}
+  illustrative_regimen_summary    : {
+  "Preset_A": {
     "virus_only": {
-      "peak_viral_titer": 1210845498,
-      "day45_viable_cells": 20525174,
-      "log10_kill": 0.09
+      "peak_viral_load": 1175312028.09,
+      "t_peak_viral_hours": 33.36,
+      "day45_x_cells": 27803945.9468,
+      "log10_ratio_x0_over_x45": -0.0462,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 2.326e-10
     },
-    "simultaneous_day0": {
-      "peak_viral_titer": 4762296,
-      "day45_viable_cells": 4327577,
-      "log10_kill": 0.76
+    "pretreat_minus48h": {
+      "peak_viral_load": 1739470.5,
+      "t_peak_viral_hours": 125.16,
+      "day45_x_cells": 85950330.1015,
+      "log10_ratio_x0_over_x45": -0.5363,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 6.906e-12
     },
-    "staged_handover": {
-      "peak_viral_titer": 1210845498,
-      "day45_viable_cells": 3,
-      "log10_kill": 6.92
+    "simultaneous_0h": {
+      "peak_viral_load": 1200000.0,
+      "t_peak_viral_hours": 0.0,
+      "day45_x_cells": 51035417.0816,
+      "log10_ratio_x0_over_x45": -0.3099,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 9.08e-12
     },
-    "e3l_delta_zalpha": {
-      "peak_viral_titer": 662406819,
-      "day45_viable_cells": 0,
-      "log10_kill": 7.4
+    "staged_24h": {
+      "peak_viral_load": 565378756.69,
+      "t_peak_viral_hours": 24.0,
+      "day45_x_cells": 173044.1919,
+      "log10_ratio_x0_over_x45": 2.1598,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 4.177e-08
+    },
+    "staged_84h": {
+      "peak_viral_load": 1175312028.09,
+      "t_peak_viral_hours": 33.36,
+      "day45_x_cells": 5080309.1044,
+      "log10_ratio_x0_over_x45": 0.692,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 3.678e-09
+    },
+    "decoupled_pulse_0h": {
+      "peak_viral_load": 660495838.05,
+      "t_peak_viral_hours": 34.56,
+      "day45_x_cells": 1061.1883,
+      "log10_ratio_x0_over_x45": 4.3721,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 6.24e-09
     }
   },
-  "PDAC": {
+  "Preset_B": {
     "virus_only": {
-      "peak_viral_titer": 1159598768,
-      "day45_viable_cells": 34833551,
-      "log10_kill": -0.14
+      "peak_viral_load": 1127376476.48,
+      "t_peak_viral_hours": 38.64,
+      "day45_x_cells": 43370485.1665,
+      "log10_ratio_x0_over_x45": -0.2393,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 7.548e-10
     },
-    "simultaneous_day0": {
-      "peak_viral_titer": 61463626,
-      "day45_viable_cells": 274744,
-      "log10_kill": 1.96
+    "pretreat_minus48h": {
+      "peak_viral_load": 11962895.83,
+      "t_peak_viral_hours": 124.92,
+      "day45_x_cells": 9576279.0538,
+      "log10_ratio_x0_over_x45": 0.4167,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 1.935e-11
     },
-    "staged_handover": {
-      "peak_viral_titer": 1159598768,
-      "day45_viable_cells": 2,
-      "log10_kill": 7.1
+    "simultaneous_0h": {
+      "peak_viral_load": 8641057.13,
+      "t_peak_viral_hours": 156.84,
+      "day45_x_cells": 5891992.0327,
+      "log10_ratio_x0_over_x45": 0.6277,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 3.44e-11
     },
-    "e3l_delta_zalpha": {
-      "peak_viral_titer": 550527953,
-      "day45_viable_cells": 0,
-      "log10_kill": 7.4
+    "staged_24h": {
+      "peak_viral_load": 260398354.56,
+      "t_peak_viral_hours": 25.56,
+      "day45_x_cells": 250804.685,
+      "log10_ratio_x0_over_x45": 1.9986,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 6.066e-09
+    },
+    "staged_84h": {
+      "peak_viral_load": 1127376476.48,
+      "t_peak_viral_hours": 38.64,
+      "day45_x_cells": 7711557.2479,
+      "log10_ratio_x0_over_x45": 0.5108,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 2.933e-09
+    },
+    "decoupled_pulse_0h": {
+      "peak_viral_load": 574703982.89,
+      "t_peak_viral_hours": 39.96,
+      "day45_x_cells": 7570.2313,
+      "log10_ratio_x0_over_x45": 3.5188,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 3.229e-09
     }
   },
-  "GBM": {
+  "Preset_C": {
     "virus_only": {
-      "peak_viral_titer": 1184318504,
-      "day45_viable_cells": 3815719,
-      "log10_kill": 0.82
+      "peak_viral_load": 1151610308.58,
+      "t_peak_viral_hours": 31.08,
+      "day45_x_cells": 5347947.7353,
+      "log10_ratio_x0_over_x45": 0.6698,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 1.95e-09
     },
-    "simultaneous_day0": {
-      "peak_viral_titer": 17393613,
-      "day45_viable_cells": 6313094,
-      "log10_kill": 0.6
+    "pretreat_minus48h": {
+      "peak_viral_load": 5209838.66,
+      "t_peak_viral_hours": 141.6,
+      "day45_x_cells": 32265499.0876,
+      "log10_ratio_x0_over_x45": -0.1108,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 1.202e-11
     },
-    "staged_handover": {
-      "peak_viral_titer": 1184318504,
-      "day45_viable_cells": 2,
-      "log10_kill": 7.1
+    "simultaneous_0h": {
+      "peak_viral_load": 3560325.06,
+      "t_peak_viral_hours": 162.36,
+      "day45_x_cells": 23721860.6392,
+      "log10_ratio_x0_over_x45": 0.0228,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 2.292e-11
     },
-    "e3l_delta_zalpha": {
-      "peak_viral_titer": 741109894,
-      "day45_viable_cells": 0,
-      "log10_kill": 7.4
+    "staged_24h": {
+      "peak_viral_load": 756610130.47,
+      "t_peak_viral_hours": 24.0,
+      "day45_x_cells": 335431.435,
+      "log10_ratio_x0_over_x45": 1.8723,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 1.493e-08
+    },
+    "staged_84h": {
+      "peak_viral_load": 1151610308.58,
+      "t_peak_viral_hours": 31.08,
+      "day45_x_cells": 1197626.5302,
+      "log10_ratio_x0_over_x45": 1.3196,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 1.79e-09
+    },
+    "decoupled_pulse_0h": {
+      "peak_viral_load": 728850557.48,
+      "t_peak_viral_hours": 32.04,
+      "day45_x_cells": 2317.4487,
+      "log10_ratio_x0_over_x45": 4.0329,
+      "rk4_rel_err_day45_x_dt0p005_vs_0p0025": 4.783e-09
     }
   }
 }

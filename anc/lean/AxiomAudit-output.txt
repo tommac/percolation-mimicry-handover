@@ -1,12 +1,17 @@
-'PercolationHandover.percolation_amplification_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PercolationHandover.pkr_clamp_inflates_percolation_floor' depends on axioms: [propext, Quot.sound]
-'PercolationHandover.simultaneous_mimicry_aborts_supercritical_tumor' depends on axioms: [propext,
+'PercolationHandover.amplification_rate_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PercolationHandover.amplification_rate_nonpos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PercolationHandover.amplification_rate_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PercolationHandover.clamped_capacity_inflates_threshold_cross' depends on axioms: [propext, Quot.sound]
+'PercolationHandover.abort_band_nonpositive_at_closed_boundary' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'PercolationHandover.witness_pkr_abort_band' does not depend on any axioms
-'PercolationHandover.sub_percolation_strict_decay' depends on axioms: [propext, Quot.sound]
-'PercolationHandover.sub_percolation_cumulative_ceiling' depends on axioms: [propext, Quot.sound]
-'PercolationHandover.sub_percolation_impulse_bounded_by_bolus' depends on axioms: [propext, Quot.sound]
-'PercolationHandover.staged_handover_strictly_dominates_simultaneous' depends on axioms: [propext, Quot.sound]
-'PercolationHandover.staged_handover_strictly_dominates_virus_only' depends on axioms: [propext, Quot.sound]
-'PercolationHandover.zalpha_decoupling_pareto_optimal' depends on axioms: [propext, Quot.sound]
+'PercolationHandover.abort_band_strict_decay_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PercolationHandover.preset_initial_rates_exact' does not depend on any axioms
+'PercolationHandover.subthreshold_strict_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PercolationHandover.subthreshold_scaled_telescoping_ceiling' depends on axioms: [propext, Quot.sound]
+'PercolationHandover.subthreshold_scaled_exposure_bound' depends on axioms: [propext, Quot.sound]
+'PercolationHandover.witness_gradual_positive_contraction' depends on axioms: [propext, Quot.sound]
+'PercolationHandover.staged_score_exceeds_clamped_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PercolationHandover.staged_score_exceeds_open_only_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PercolationHandover.joint_gate_upper_bounds_all_pairs' depends on axioms: [propext, Quot.sound]
+'PercolationHandover.joint_gate_strictly_exceeds_alternatives' depends on axioms: [propext, Quot.sound]

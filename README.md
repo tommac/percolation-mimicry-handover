@@ -1,27 +1,28 @@
-# The Percolation-to-Mimicry Handover Law: Temporal PKR–ZBP1 Gating and Z-alpha Decoupling in Oncolytic–Epigenetic Cancer Therapy
+# Conditional Amplification Thresholds, Subthreshold Exposure Bounds, and Two-Epoch Gate Comparisons in a Mathematical Model of Oncolytic–Epigenetic Combination Therapy
 
-**Tom Maciejewski** · Preprint, 2026 · [Read the paper (PDF)](paper.pdf) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25180087.svg)](https://doi.org/10.5281/zenodo.25180087)
+**Tom Maciejewski** · Preprint, 2026 · [Read the paper (PDF)](paper.pdf) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25183706.svg)](https://doi.org/10.5281/zenodo.25183706)
 
 ## Abstract
 
-Derepression of dormant Human Endogenous Retroviruses (HERVs) via DNA methyltransferase inhibitors (DNMTis) and blockade of the RNA-editing enzyme ADAR1 aim to inflame immunologically cold, low-mutational-burden solid tumors, yet combining epigenetic “viral mimicry” directly with replicating oncolytic viruses yields conflicting outcomes. Here we resolve this paradox by uniting crystal and Cryo-EM atomic geometry (RCSB PDB 2A19 and 5U1D) with analytical mass-action percolation dynamics across microsatellite-stable colorectal cancer (MSS-CRC), KRAS-mutant pancreatic ductal adenocarcinoma (PDAC), and malignant glioblastoma (GBM). In phosphorylated human Protein Kinase R (PKR) bound to eIF2$\alpha$ (PDB 2A19), phosphothreonine TPO 446 forms a four-bond electrostatic hub (Arg413 at $2.67$ \AA{}, Arg307 at $2.91$ \AA{}, Lys304 at $3.14$ \AA{}) that aligns PKR helix $\alpha$G to dock eIF2$\alpha$ (Tyr32–Ser492 at $2.58$ \AA{}) and halt viral translation. Three theorems, machine-checked in Lean 4.35.0, govern viral-epigenetic scheduling. First, simultaneous Day-0 HERV/ADAR1 activation phosphorylates PKR Thr446, inflating the critical tumor density required for viral percolation ($x_{\mathrm{crit}}$) $>8$-fold and collapsing peak viral titers $19\times$–$254\times$. Second, once oncolysis reduces any lesion below $x_{\mathrm{crit}} \approx 3.8\times 10^6$ cells, even antibody-naive serotype rotation suffers negative net growth and a telescoping single-bolus attrition ceiling. Third, delaying HERV/ADAR1–ZBP1 ignition by $72$–$96$ hours—or structurally decoupling PKR shielding from Z-RNA exposure via Z$\alpha$-deleted poxviral E3L (E3L-$\Delta$83N)—bridges super-percolation burst to ZBP1 necroptosis and TAP-exported (PDB 5U1D) HERV clearance.
+Combining replicating oncolytic viruses with epigenetic derepression of endogenous retroviruses or modulation of innate RNA-sensing pathways creates a quantitative trade-off between viral replication capacity and host antiviral or immunogenic responses. This modeling note studies that trade-off at two delimited levels: a static heavy-atom coordinate-proximity audit of RCSB PDB \texttt{2A19} and \texttt{5U1D}, and conditional inequalities for a well-mixed four-state mass-action ODE system paired with a stipulated two-epoch additive score. In human Protein Kinase R (PKR) bound to eIF2$\alpha$ (\texttt{PDB: 2A19}), phosphothreonine \texttt{TPO 446} forms four ion-pair contacts ($\le 3.14$ \AA{}) with \texttt{Arg413}, \texttt{Arg307}, and \texttt{Lys304}, while the \texttt{eIF2$\alpha$}–PKR interface spans $27$ residue pairs within $4.0$ \AA{} ($22$ on PKR helix $\alpha$G, residues $486$–$498$). In human TAP1/TAP2 trapped by HSV-1 ICP47 (\texttt{PDB: 5U1D}), ICP47 contacts $9$ TAP1 and $51$ TAP2 residues within $4.0$ \AA{}. Analytically, we derive: (i) an instantaneous per-virion growth threshold $x_{\mathrm{thresh}}(\phi, t)$ scaling inversely with translational capacity $\phi \in (0, 1]$, separating nonpositive boundary growth from strict interior decay; (ii) a single-bolus exposure bound under uniform subthreshold confinement, plus a conditional positive lower bound on model tumor abundance; and (iii) conditional comparisons for a time-free two-epoch score over four Boolean gate states. Fifteen integer and scaled-sequence counterparts—including fractional contraction $D V_{k+1} + \delta V_k \le D V_k$ ($0 < \delta \le D$)—are checked in Lean 4.35.0, and fourth-order Runge–Kutta trajectories across three hypothetical parameter presets illustrate preset-dependent thresholds without extinction cutoffs, experimental validation, or clinical scheduling claims.
 
 ## What was done
 
-- Model-1 heavy-atom coordinate verification on RCSB PDB 2A19 and 5U1D (`anc/pdb_interface_coords_23.json`, `anc/verify_and_plot_handover.py`) quantifying the PKR pThr446 electrostatic hub, the 27-pair (<= 4.0 A), 10-hydrogen-bond PKR-eIF2alpha pedestal, and the 60-pair (9 TAP1 + 51 TAP2), 24-hydrogen-bond HSV-1 ICP47 plug blocking human TAP1/TAP2.
-- Critical percolation inflation and sub-percolation ceiling theorems (Theorems 1-2): proves premature PKR Thr446 phosphorylation inflates x_crit(phi_PKR) inversely with unphosphorylated eIF2alpha capacity (trapping 10^6-3e7-cell clinical lesions in immediate viral decay), while sub-x_crit residual disease forces a telescoping cumulative single-bolus ceiling across all antibody-naive viral serotypes.
-- Temporal +72-96 h handover dominance and Z-alpha structural decoupling Pareto optimality (Theorem 3): proves staged super-percolation burst followed by HERV/ADAR1-ZBP1 necroptosis strictly dominates simultaneous Day-0 co-administration and viral monotherapy, while Z-alpha-deleted poxviral E3L (`E3L-Delta83N`) achieves the two-gate Pareto supremum across MSS-CRC, PDAC, and GBM.
-- Zero-dependency Lean 4.35.0 formalization (`anc/lean/`, package `PercolationHandover`, 10 theorems, core `Init` only, zero `sorry`, zero custom axioms) with recorded `#print axioms` audit (`AxiomAudit-output.txt`).
+- Direct Model-1 heavy-atom coordinate-proximity audit on RCSB PDB 2A19 and 5U1D (`anc/pdb_interface_coords_23.json`, `anc/verify_and_plot_handover.py`), separating N/O heavy-atom proximity (<= 3.5 A) from angle-validated hydrogen bonding and reporting both whole-chain (27 pairs <= 4.0 A; 32 <= 4.2 A) and PKR helix-alphaG (22 pairs <= 4.0 A) interface subsets alongside direct-lookup distances.
+- Conditional well-mixed mass-action ODE inequalities (Theorems 1-2): characterizes instantaneous viral amplification threshold inflation `phi_open / phi_clamp` (distinguishing closed-boundary nonpositive growth from strict interior decay under `alpha_Ab(0) = 0`), single-bolus cumulative lytic exposure bounds under uniform future subthreshold confinement, and a conditional positive lower bound on model cell abundance `x(T)` when nonviral loss does not exceed minimum logistic growth.
+- Algebraic comparisons and componentwise finite-lattice maximization of a stipulated time-free two-epoch additive surrogate score over Boolean gate pairs (Theorem 3), paired with knot-aligned fourth-order Runge-Kutta integrations of the exact displayed four-state ODE system across three hypothetical presets (`Preset_A`, `Preset_B`, `Preset_C`) and a controlled 14-day fixed-duration pulse sweep (`-48 h` to `+192 h`) with step-halving relative error <= 4.18e-8 and zero artificial extinction cutoffs.
+- Zero-dependency Lean 4.35.0 formalization (`anc/lean/`, package `PercolationHandover`, 15 theorems, core `Init` only, zero `sorry`, zero custom axioms) mapped in a four-column evidence ledger, with read-only certificate and SHA-256 manifest verification (`anc/certificate_handover.json`, `anc/MANIFEST.sha256.txt`).
 
 ## Contents
 
 | File | What it is |
 |---|---|
-| [`paper.pdf`](paper.pdf) | The paper (9 pages) |
+| [`paper.pdf`](paper.pdf) | The paper (13 pages) |
 | [`paper.tex`](paper.tex) | Its LaTeX source |
 | [`figures/`](figures/) | Vector PDF figures included by `paper.tex` (`fig1_pkr_tap_gates.pdf`, `fig2_handover_timing_curves.pdf`). |
-| [`anc/lean/`](anc/lean/) | Zero-dependency Lean 4.35.0 formalization (`PercolationHandover`, 10 theorems) and `#print axioms` audit (`AxiomAudit.lean`, `AxiomAudit-output.txt`). |
-| [`anc/verify_and_plot_handover.py`](anc/verify_and_plot_handover.py) | Standalone Python 3 verifier (standard library only; ~1 second) recomputing all 2A19 and 5U1D heavy-atom interface counts from `anc/pdb_interface_coords_23.json`, pan-cancer scheduling trajectories and delay sweeps, `anc/certificate_handover.json`, and vector PDF figures. |
+| [`anc/lean/`](anc/lean/) | Zero-dependency Lean 4.35.0 formalization (`PercolationHandover`, 15 theorems) and `#print axioms` audit (`AxiomAudit.lean`, `AxiomAudit-output.txt`). |
+| [`anc/MANIFEST.sha256.txt`](anc/MANIFEST.sha256.txt) | SHA-256 integrity digests of the coordinate slice, committed computational certificate, and Lean source/axiom-audit artifacts. |
+| [`anc/verify_and_plot_handover.py`](anc/verify_and_plot_handover.py) | Standalone Python 3 verifier (standard library only; read-only check mode by default, `--write` to regenerate) recomputing all 2A19 and 5U1D coordinate-proximity metrics, knot-aligned RK4 trajectories and step-halving convergence bounds, `anc/certificate_handover.json`, and `anc/MANIFEST.sha256.txt`. |
 | [`anc/verification-output.txt`](anc/verification-output.txt) | What the scripts printed when this version was built |
 
 ## Checking the computations
@@ -35,10 +36,10 @@ python3 anc/verify_and_plot_handover.py
 ```bibtex
 @misc{maciejewski2026handover,
   author = {Maciejewski, Tom},
-  title  = {The {Percolation-to-Mimicry} {Handover} {Law}: {Temporal} {PKR}–ZBP1 {Gating} and {Z-alpha} {Decoupling} in {Oncolytic}–Epigenetic {Cancer} {Therapy}},
+  title  = {Conditional {Amplification} {Thresholds}, {Subthreshold} {Exposure} {Bounds}, and {Two-Epoch} {Gate} {Comparisons} in a {Mathematical} {Model} of {Oncolytic}–Epigenetic {Combination} {Therapy}},
   year   = {2026},
   note   = {Preprint},
-  doi    = {10.5281/zenodo.25180087},
+  doi    = {10.5281/zenodo.25183706},
 }
 ```
 

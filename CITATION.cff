@@ -1,17 +1,18 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
-title: "The Percolation-to-Mimicry Handover Law: Temporal PKR–ZBP1 Gating and Z-alpha Decoupling in Oncolytic–Epigenetic Cancer Therapy"
-version: "1.0.0"
+title: "Conditional Amplification Thresholds, Subthreshold Exposure Bounds, and Two-Epoch Gate Comparisons in a Mathematical Model of Oncolytic–Epigenetic Combination Therapy"
+version: "2.0.0"
 repository-code: "https://github.com/tommac/percolation-mimicry-handover"
 license: CC-BY-4.0
 authors:
   - family-names: "Maciejewski"
     given-names: "Tom"
     orcid: "https://orcid.org/0009-0004-5702-5302"
-doi: "10.5281/zenodo.25180087"
+doi: "10.5281/zenodo.25183706"
 keywords:
+  - "mathematical oncology"
   - "oncolytic virotherapy"
-  - "endogenous retroviruses"
+  - "within-host viral dynamics"
   - "viral mimicry"
   - "ADAR1"
   - "ZBP1"
@@ -21,11 +22,11 @@ keywords:
   - "formal verification"
 preferred-citation:
   type: generic
-  title: "The Percolation-to-Mimicry Handover Law: Temporal PKR–ZBP1 Gating and Z-alpha Decoupling in Oncolytic–Epigenetic Cancer Therapy"
+  title: "Conditional Amplification Thresholds, Subthreshold Exposure Bounds, and Two-Epoch Gate Comparisons in a Mathematical Model of Oncolytic–Epigenetic Combination Therapy"
   authors:
     - family-names: "Maciejewski"
       given-names: "Tom"
       orcid: "https://orcid.org/0009-0004-5702-5302"
   year: 2026
   notes: "Preprint"
-  doi: "10.5281/zenodo.25180087"
+  doi: "10.5281/zenodo.25183706"
