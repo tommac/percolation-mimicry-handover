@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "The Percolation-to-Mimicry Handover Law: Temporal PKR–ZBP1 Gating and Z-alpha Decoupling in Oncolytic–Epigenetic Cancer Therapy"
+version: "1.0.0"
+repository-code: "https://github.com/tommac/percolation-mimicry-handover"
+license: CC-BY-4.0
+authors:
+  - family-names: "Maciejewski"
+    given-names: "Tom"
+    orcid: "https://orcid.org/0009-0004-5702-5302"
+doi: "10.5281/zenodo.25180087"
+keywords:
+  - "oncolytic virotherapy"
+  - "endogenous retroviruses"
+  - "viral mimicry"
+  - "ADAR1"
+  - "ZBP1"
+  - "Protein Kinase R"
+  - "TAP transporter"
+  - "Lean 4"
+  - "formal verification"
+preferred-citation:
+  type: generic
+  title: "The Percolation-to-Mimicry Handover Law: Temporal PKR–ZBP1 Gating and Z-alpha Decoupling in Oncolytic–Epigenetic Cancer Therapy"
+  authors:
+    - family-names: "Maciejewski"
+      given-names: "Tom"
+      orcid: "https://orcid.org/0009-0004-5702-5302"
+  year: 2026
+  notes: "Preprint"
+  doi: "10.5281/zenodo.25180087"

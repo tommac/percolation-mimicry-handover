@@ -1,0 +1,73 @@
+$ python3 anc/verify_and_plot_handover.py
+Verified 2A19 & 5U1D heavy-atom interface counts, bond distances, and ODE convergence:
+  interface_counts: {"2A19_TPO446_PKR": {"res_pairs_4A": 6, "atom_hbonds_3p5A": 5, "salt_bridge_res_pairs_4A": 3}, "2A19_eIF2a_PKR": {"res_pairs_4A": 27, "atom_hbonds_3p5A": 10, "salt_bridge_res_pairs_4A": 2}, "5U1D_ICP47_TAP1": {"res_pairs_4A": 9, "atom_hbonds_3p5A": 5, "salt_bridge_res_pairs_4A": 0}, "5U1D_ICP47_TAP2": {"res_pairs_4A": 51, "atom_hbonds_3p5A": 19, "salt_bridge_res_pairs_4A": 4}}
+  fig1_pkr_tap_gates.pdf: 7780 bytes
+  fig2_handover_timing_curves.pdf: 13003 bytes
+{
+  "MSS-CRC": {
+    "virus_only": {
+      "peak_viral_titer": 1210845498,
+      "day45_viable_cells": 20525174,
+      "log10_kill": 0.09
+    },
+    "simultaneous_day0": {
+      "peak_viral_titer": 4762296,
+      "day45_viable_cells": 4327577,
+      "log10_kill": 0.76
+    },
+    "staged_handover": {
+      "peak_viral_titer": 1210845498,
+      "day45_viable_cells": 3,
+      "log10_kill": 6.92
+    },
+    "e3l_delta_zalpha": {
+      "peak_viral_titer": 662406819,
+      "day45_viable_cells": 0,
+      "log10_kill": 7.4
+    }
+  },
+  "PDAC": {
+    "virus_only": {
+      "peak_viral_titer": 1159598768,
+      "day45_viable_cells": 34833551,
+      "log10_kill": -0.14
+    },
+    "simultaneous_day0": {
+      "peak_viral_titer": 61463626,
+      "day45_viable_cells": 274744,
+      "log10_kill": 1.96
+    },
+    "staged_handover": {
+      "peak_viral_titer": 1159598768,
+      "day45_viable_cells": 2,
+      "log10_kill": 7.1
+    },
+    "e3l_delta_zalpha": {
+      "peak_viral_titer": 550527953,
+      "day45_viable_cells": 0,
+      "log10_kill": 7.4
+    }
+  },
+  "GBM": {
+    "virus_only": {
+      "peak_viral_titer": 1184318504,
+      "day45_viable_cells": 3815719,
+      "log10_kill": 0.82
+    },
+    "simultaneous_day0": {
+      "peak_viral_titer": 17393613,
+      "day45_viable_cells": 6313094,
+      "log10_kill": 0.6
+    },
+    "staged_handover": {
+      "peak_viral_titer": 1184318504,
+      "day45_viable_cells": 2,
+      "log10_kill": 7.1
+    },
+    "e3l_delta_zalpha": {
+      "peak_viral_titer": 741109894,
+      "day45_viable_cells": 0,
+      "log10_kill": 7.4
+    }
+  }
+}

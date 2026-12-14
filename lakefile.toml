@@ -1,0 +1,7 @@
+name = "percolation-handover"
+version = "0.1.0"
+srcDir = "anc/lean"
+defaultTargets = ["PercolationHandover"]
+
+[[lean_lib]]
+name = "PercolationHandover"
